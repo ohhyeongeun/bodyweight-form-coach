@@ -1,15 +1,19 @@
 # 자세 중심 자동 맨몸 운동 코치 (Bodyweight Form Coach)
 
 > **100% 클라이언트 사이드 · 무백엔드 · 개인정보 수집 없음 · MIT 오픈소스**  
-> 검증된 YouTube 자세 가이드 10편을 보며 따라 하는 모바일 우선 자동 맨몸 운동 웹 앱입니다.
+> 전 종목 인라인 SVG 자세 도해와 YouTube oEmbed 검증 영상 10편으로 올바른 자세를 따라 하는 모바일 우선 자동 맨몸 운동 웹 앱입니다.
 
 ---
 
 ## 주요 기능 (Korean)
 
-- **검증된 실제 YouTube 자세 가이드 10종**
-  - 개인정보 강화 모드(`https://www.youtube-nocookie.com/embed/<id>`)로 재생하며, 임베드가 제한되는 환경을 위해 모든 카드에 **유튜브 직접 열기 ↗** 링크를 제공합니다.
-  - 운동 진행 중에도 현재 동작의 자세 영상, **자세 체크리스트 3포인트**, **흔한 실수 TOP 3**가 타이머 옆(모바일에서는 상단)에 지속적으로 표시됩니다.
+- **전 종목 인라인 SVG 2패널 자세 도해 (10종, 오프라인 즉시 표시)**
+  - `시작 자세 (START)` → `핵심 자세 (BOTTOM/HOLD)`를 한눈에 비교할 수 있는 벡터 다이어그램을 운동 진행 화면 상단과 자세 라이브러리에 모두 수록했습니다.
+  - 척추 중립선, 무릎-발끝 수직선 등 정렬 가이드선과 흔한 실수 경고 화살표가 다크/라이트 모드에 자동 대응합니다.
+- **YouTube Error 153 방지 & oEmbed 10/10 검증 가이드**
+  - 실제 YouTube 썸네일(`i.ytimg.com`) 미리보기 + **▶ 영상 재생(임베드)** 버튼 + **YouTube에서 바로 열기 ↗** 버튼을 제공해 샌드박스 미리보기나 로컬 `file://` 환경에서도 빈 오류 화면이 뜨지 않습니다.
+  - 표준 `youtube.com/embed/<id>?rel=0&playsinline=1` URL(`http/https` 환경에서만 `origin` 파라미터 추가), `nocookie` 전환 토글, `referrerpolicy="strict-origin-when-cross-origin"`, `allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"` 속성을 명시했습니다.
+  - 수록된 10개 영상 모두 YouTube oEmbed 엔드포인트로 임베드 가능 여부(`10/10`)를 검증했습니다.
 - **자동 루틴 생성기**
   - 난이도(`입문` / `초급` / `중급`), 목표 시간(`10` / `15` / `20` / `30분`), 집중 부위(`전신` / `상체` / `하체` / `코어`), **층간소음 방지(Low-impact)** 토글을 조합해 `워밍업 → 메인 서킷 → 쿨다운`을 자동 생성합니다.
   - 각 동작별로 **쉽게(회귀) / 기본 / 심화** 변형 동작을 즉시 교체할 수 있습니다.
@@ -18,22 +22,16 @@
   - Web Speech API 기반 **한국어 음성 코칭(선택 토글)**과 Web Audio API 기반 **비프 효과음(선택 토글)**으로 다음 운동과 #1 핵심 자세 큐를 안내합니다.
 - **운동 기록 & 데이터 백업**
   - 브라우저 `localStorage`에만 기록되며, 연속 운동일(Streak), 총 완료 세션, 누적 시간, 최근 7일 운동 막대그래프, **JSON 내보내기/가져오기**를 지원합니다.
-- **다크/라이트 모드 & 모바일 우선 반응형 UI**
 
 ## Features (English)
 
-**Bodyweight Form Coach** is a 100% client-side, zero-backend, zero-API-key, mobile-first Korean web app focused on proper exercise form before intensity:
-
-- **10 Verified Real YouTube Posture Guides**: Embedded via `youtube-nocookie.com` with direct YouTube watch-link fallbacks, 3-point checklists, and "Top 3 Common Mistakes" visible alongside the timer throughout each workout.
-- **Automated Routine Generator**: Level (`입문`/`초급`/`중급`), duration (`10`/`15`/`20`/`30 min`), focus (`전신`/`상체`/`하체`/`코어`), and low-impact (quiet floor) toggle generating warm-up → main circuit → cool-down with instant regression/progression swaps.
-- **Hands-Free Timer & Korean Voice Cues**: Auto-advancing transition/work/rest timer with optional Web Speech API Korean voice cues and Web Audio beep cues.
-- **Local Progress Log**: `localStorage`-only history, streak counter, 7-day bar summary, and JSON export/import.
+- **10 Inline SVG Two-Panel Posture Diagrams**: Offline-ready `Start` vs `Bottom/Hold` illustrations with dashed alignment guides and red mistake-warning arrows across all 10 exercises, adapting cleanly to dark/light mode.
+- **YouTube Error 153 Fix & 10/10 oEmbed-Verified Videos**: Thumbnail click-to-embed facade with `strict-origin-when-cross-origin`, standard `youtube.com/embed` (+ optional `youtube-nocookie.com` toggle), conditional `origin` param (only on `http/https`), and prominent direct YouTube watch links.
+- **Automated Routine Generator**, **Hands-Free Timer with Korean Voice Cues**, and **Local Progress Log** with JSON export/import.
 
 ---
 
-## 검증된 YouTube 자세 가이드 출처 (Verified Video Sources)
-
-모든 영상 ID는 YouTube 검색 API를 통해 실제 존재 및 재생 가능 여부(`isPlayable: true`)를 확인했습니다. 영상의 저작권은 각 크리에이터에게 있으며, 본 앱은 공식 YouTube 임베드 플레이어 및 직접 링크로만 연결합니다.
+## 검증된 YouTube 자세 가이드 출처 (oEmbed 10/10 Verified)
 
 | # | 운동 (Exercise) | 채널 (Channel) | 길이 | YouTube 링크 |
 |---|---|---|---|---|
@@ -54,13 +52,8 @@
 
 본 앱은 일반 운동 안내 도구이며 의학적 진단·재활 처방을 대체하지 않습니다. 관절 통증이나 어지러움이 있으면 즉시 중단하세요.
 
-## 오픈소스 라이선스 및 사용 기술 (Credits)
+## 오픈소스 라이선스 및 AI 활용 고지
 
 - License: [MIT License](./LICENSE)
 - Styling: Tailwind CSS CDN (`3.4.17`) & Pretendard Web Font CDN
-- Audio/Voice: Browser native Web Audio API & Web Speech API (`speechSynthesis`)
-- Storage: Browser `localStorage` only (no backend, no analytics, no personal data collection)
-
-## AI 활용 고지 (AI Assistance Disclosure)
-
-이 프로젝트의 UI 구조, 자동 루틴 생성 로직, 타이머/음성 코칭 스크립트 및 문서 초안 작성에 AI 어시스턴트(Gemini)가 활용되었습니다. 수록된 10개 YouTube 영상 ID는 도구 검색을 통해 실제 존재 및 재생 가능 여부를 검증했습니다.
+- AI Assistance Disclosure: UI 구조, 인라인 SVG 자세 도해, 자동 루틴 생성 로직, Error 153 우회 설계 및 문서 초안 작성에 AI 어시스턴트(Gemini)가 활용되었으며, 수록된 10개 YouTube 영상 ID는 YouTube oEmbed API로 직접 검증(`10/10`)했습니다.

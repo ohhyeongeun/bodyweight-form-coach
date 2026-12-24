@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>자세 중심 자동 맨몸 운동 코치</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
@@ -29,10 +30,10 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .posture-svg text { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
-  <!-- Header -->
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -43,7 +44,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">자세 중심 자동 맨몸 운동 코치</h1>
-          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">검증된 자세 영상 · 자동 루틴 · 음성 코칭</p>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">자세 도해 SVG · 검증된 YouTube 가이드 · 음성 코칭</p>
         </div>
       </div>
 
@@ -65,31 +66,19 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-2.5">
       <nav class="flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="주요 메뉴">
-        <button type="button" data-tab="generator" class="nav-tab tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">
-          루틴 생성
-        </button>
-        <button type="button" data-tab="workout" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
-          운동 진행
-        </button>
-        <button type="button" data-tab="library" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
-          자세 라이브러리 <span class="ml-1 text-[11px] opacity-80">(10)</span>
-        </button>
-        <button type="button" data-tab="log" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">
-          운동 기록
-        </button>
+        <button type="button" data-tab="generator" class="nav-tab tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition">루틴 생성</button>
+        <button type="button" data-tab="workout" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">운동 진행</button>
+        <button type="button" data-tab="library" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">자세 라이브러리 <span class="ml-1 text-[11px] opacity-80">(10)</span></button>
+        <button type="button" data-tab="log" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">운동 기록</button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-6 pb-20">
-    <!-- Toast Container -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-sm font-medium shadow-xl border border-slate-700 dark:border-emerald-400/40 max-w-[90vw] text-center"></div>
 
-    <!-- Safety Banner -->
     <div class="mb-5 rounded-2xl border border-amber-300/70 dark:border-amber-700/60 bg-amber-50/90 dark:bg-amber-950/30 px-4 py-3 flex items-start gap-2.5">
       <span class="text-base shrink-0 leading-5">⚠️</span>
       <p class="text-xs sm:text-sm text-amber-900 dark:text-amber-200 leading-relaxed">
@@ -97,17 +86,13 @@
       </p>
     </div>
 
-    <!-- TAB 1: GENERATOR -->
     <section id="tab-generator" class="tab-panel space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- Controls Card -->
         <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-5">
           <div>
             <h2 class="text-lg font-bold">맞춤 루틴 설정</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">워밍업 → 메인 서킷 → 쿨다운으로 자동 구성됩니다.</p>
           </div>
-
-          <!-- Level -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">난이도</label>
             <div class="grid grid-cols-3 gap-2" id="opt-level">
@@ -116,8 +101,6 @@
               <button type="button" data-value="intermediate" class="seg-btn py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border transition">중급</button>
             </div>
           </div>
-
-          <!-- Duration -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">목표 시간</label>
             <div class="grid grid-cols-4 gap-2" id="opt-duration">
@@ -127,8 +110,6 @@
               <button type="button" data-value="30" class="seg-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition">30분</button>
             </div>
           </div>
-
-          <!-- Focus -->
           <div>
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">집중 부위</label>
             <div class="grid grid-cols-4 gap-2" id="opt-focus">
@@ -138,13 +119,9 @@
               <button type="button" data-value="core" class="seg-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition">코어</button>
             </div>
           </div>
-
-          <!-- Low-impact toggle -->
           <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3.5 flex items-center justify-between gap-3">
             <div>
-              <div class="text-sm font-semibold flex items-center gap-1.5">
-                <span>🤫</span> 층간소음 방지 모드
-              </div>
+              <div class="text-sm font-semibold flex items-center gap-1.5"><span>🤫</span> 층간소음 방지 모드</div>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">점프·쿵쿵거림 없는 조용한 매트 동작 위주</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -152,8 +129,6 @@
               <div class="w-11 h-6 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:bg-emerald-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-5"></div>
             </label>
           </div>
-
-          <!-- Summary Metrics -->
           <div id="routine-summary" class="grid grid-cols-3 gap-2 text-center">
             <div class="rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-2.5">
               <div class="text-[11px] text-slate-500 dark:text-slate-400">총 예상 시간</div>
@@ -168,49 +143,37 @@
               <div id="sum-interval" class="text-base font-bold mt-0.5">-</div>
             </div>
           </div>
-
           <div class="flex gap-2.5 pt-1">
-            <button id="btn-regenerate" type="button"
-              class="flex-1 py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-emerald-500 text-sm font-semibold transition">
-              ↻ 새로 구성
-            </button>
-            <button id="btn-start-workout" type="button"
-              class="flex-[1.6] py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-sm font-bold shadow-lg shadow-emerald-500/25 transition">
-              ▶ 운동 시작하기
-            </button>
+            <button id="btn-regenerate" type="button" class="flex-1 py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:border-emerald-500 text-sm font-semibold transition">↻ 새로 구성</button>
+            <button id="btn-start-workout" type="button" class="flex-[1.6] py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-sm font-bold shadow-lg shadow-emerald-500/25 transition">▶ 운동 시작하기</button>
           </div>
         </div>
 
-        <!-- Preview Card -->
         <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
           <div class="flex items-center justify-between gap-2 mb-4">
             <div>
               <h2 class="text-lg font-bold">자동 생성된 루틴 미리보기</h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">각 동작에서 회귀(쉽게) · 기본 · 심화(어렵게)를 즉시 바꿀 수 있습니다.</p>
             </div>
-            <span id="preview-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">
-              층간소음 방지
-            </span>
+            <span id="preview-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 whitespace-nowrap">층간소음 방지</span>
           </div>
           <div id="routine-preview-list" class="space-y-3 max-h-[580px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: ACTIVE WORKOUT -->
     <section id="tab-workout" class="tab-panel hidden space-y-5">
-      <!-- Top Progress Bar -->
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
             <span id="wk-phase-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">준비</span>
             <span id="wk-step-counter" class="text-xs font-medium text-slate-500 dark:text-slate-400">1 / 1</span>
           </div>
-          <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
             <span id="wk-remaining-total">남은 전체 시간 00:00</span>
-            <label class="inline-flex items-center gap-1.5 ml-2 cursor-pointer select-none">
-              <input id="chk-auto-video" type="checkbox" class="accent-emerald-500" checked />
-              <span>영상 고정</span>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none" title="youtube-nocookie.com 도메인으로 전환">
+              <input id="chk-nocookie" type="checkbox" class="accent-emerald-500" />
+              <span>nocookie 모드</span>
             </label>
           </div>
         </div>
@@ -219,40 +182,43 @@
         </div>
       </div>
 
-      <!-- Main Split: Video (Persistent) + Timer & Form Checklist -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <!-- Video Column (Side-by-side on desktop, above timer on mobile) -->
-        <div id="wk-video-panel" class="lg:col-span-7 space-y-4">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="rounded-2xl border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+            <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 bg-emerald-50/60 dark:bg-emerald-950/20">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">자세 도해</span>
+                <h3 id="wk-diagram-title" class="text-sm font-bold truncate">시작 자세 → 핵심 자세 정렬 가이드</h3>
+              </div>
+              <div class="flex items-center gap-2 text-[10px] font-semibold shrink-0">
+                <span class="text-emerald-600 dark:text-emerald-400">● 정렬선</span>
+                <span class="text-rose-500">▲ 실수 주의</span>
+              </div>
+            </div>
+            <div id="wk-posture-diagram" class="p-3 bg-slate-50/80 dark:bg-slate-950/70"></div>
+          </div>
+
           <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
             <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300">검증된 자세 영상</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300">oEmbed 검증</span>
                   <span id="wk-video-channel" class="text-xs text-slate-500 dark:text-slate-400 truncate">채널</span>
                 </div>
                 <h3 id="wk-video-title" class="text-sm font-bold truncate mt-0.5">운동 이름</h3>
               </div>
               <a id="wk-video-fallback" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"
-                class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap">
-                유튜브 열기 ↗
+                class="shrink-0 px-3 py-1.5 rounded-lg text-[11px] font-bold bg-red-600 hover:bg-red-500 text-white transition whitespace-nowrap shadow-sm">
+                YouTube에서 바로 열기 ↗
               </a>
             </div>
-            <div class="relative aspect-video bg-slate-900">
-              <iframe id="wk-video-iframe" class="w-full h-full"
-                src="about:blank"
-                title="자세 가이드 영상"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen></iframe>
-            </div>
-            <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
-              <span>재생이 제한되면 우측 상단 <strong>유튜브 열기 ↗</strong>를 이용하세요.</span>
-              <span id="wk-video-duration">-</span>
+            <div id="wk-video-stage" class="relative aspect-video bg-slate-900 overflow-hidden"></div>
+            <div class="px-4 py-2 bg-slate-50 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span>샌드박스 미리보기·로컬 <code>file://</code> 환경에서는 Error 153이 발생할 수 있어 썸네일 미리보기 후 재생하도록 설정했습니다.</span>
+              <span id="wk-video-duration" class="shrink-0 font-semibold">-</span>
             </div>
           </div>
 
-          <!-- Active Exercise Variant Switcher + Mistakes TOP 3 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="rounded-2xl border border-emerald-200 dark:border-emerald-900/70 bg-emerald-50/70 dark:bg-emerald-950/20 p-4">
               <h4 class="text-xs font-bold text-emerald-800 dark:text-emerald-300 uppercase tracking-wide mb-2.5">✓ 자세 체크리스트 3포인트</h4>
@@ -265,28 +231,21 @@
           </div>
         </div>
 
-        <!-- Timer Column -->
         <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm space-y-5 lg:sticky lg:top-32">
           <div class="text-center">
             <p id="wk-section-label" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">메인 서킷</p>
             <h2 id="wk-ex-name" class="text-2xl font-extrabold tracking-tight mt-0.5">푸시업</h2>
             <p id="wk-ex-variant" class="text-xs text-slate-500 dark:text-slate-400 mt-1">기본 자세</p>
           </div>
-
-          <!-- Variant Quick Swap -->
           <div id="wk-variant-bar" class="flex justify-center gap-1.5">
             <button type="button" data-variant="regression" class="wk-var-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">쉽게</button>
             <button type="button" data-variant="standard" class="wk-var-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">기본</button>
             <button type="button" data-variant="progression" class="wk-var-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">심화</button>
           </div>
-
-          <!-- Circular Timer -->
           <div class="relative w-52 h-52 mx-auto flex items-center justify-center">
             <svg class="w-full h-full -rotate-90" viewBox="0 0 200 200">
-              <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="12"
-                class="text-slate-200 dark:text-slate-800" />
-              <circle id="wk-ring" cx="100" cy="100" r="88" fill="none" stroke="#10b981" stroke-width="12"
-                stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0" class="ring-transition" />
+              <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="12" class="text-slate-200 dark:text-slate-800" />
+              <circle id="wk-ring" cx="100" cy="100" r="88" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.92" stroke-dashoffset="0" class="ring-transition" />
             </svg>
             <div class="absolute inset-0 flex flex-col items-center justify-center">
               <span id="wk-mode-text" class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">준비</span>
@@ -294,14 +253,10 @@
               <span id="wk-set-info" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">1 / 1 세트</span>
             </div>
           </div>
-
-          <!-- #1 Posture Cue Box -->
           <div class="rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-3.5 text-center">
             <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">핵심 자세 큐 #1</div>
             <p id="wk-cue-text" class="text-sm font-bold text-slate-900 dark:text-white leading-snug">허리가 꺾이지 않게 복부에 힘을 주세요</p>
           </div>
-
-          <!-- Controls -->
           <div class="grid grid-cols-4 gap-2">
             <button id="btn-wk-prev" type="button" class="py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-emerald-500 text-xs font-semibold transition">⏮ 이전</button>
             <button id="btn-wk-play" type="button" class="col-span-2 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-sm font-bold shadow-lg shadow-emerald-500/25 transition">▶ 시작</button>
@@ -311,8 +266,6 @@
             <button id="btn-wk-restart" type="button" class="text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-emerald-500 transition">↻ 처음부터 다시</button>
             <button id="btn-wk-finish-early" type="button" class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline transition">오늘 운동 완료 기록</button>
           </div>
-
-          <!-- Next up preview -->
           <div class="border-t border-slate-200 dark:border-slate-800 pt-3 flex items-center justify-between gap-2 text-xs">
             <span class="text-slate-500 dark:text-slate-400">다음 동작</span>
             <span id="wk-next-name" class="font-semibold truncate">-</span>
@@ -320,7 +273,6 @@
         </div>
       </div>
 
-      <!-- Completion Modal Banner (inline) -->
       <div id="wk-complete-card" class="hidden rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 p-6 text-center space-y-3">
         <div class="text-4xl">🎉</div>
         <h3 class="text-xl font-extrabold text-emerald-900 dark:text-emerald-200">오늘의 자세 중심 루틴 완료!</h3>
@@ -332,12 +284,11 @@
       </div>
     </section>
 
-    <!-- TAB 3: LIBRARY -->
     <section id="tab-library" class="tab-panel hidden space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold">검증된 자세 라이브러리 (10종)</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">모든 영상은 실제 검색으로 확인된 재생 가능 YouTube 자세 가이드입니다.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">전 종목 오프라인 자세 도해(SVG) + YouTube oEmbed 10/10 검증 영상 수록</p>
         </div>
         <div class="flex gap-2">
           <select id="lib-filter" class="px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
@@ -350,11 +301,9 @@
             class="px-3 py-2 rounded-xl text-xs sm:text-sm border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 w-40 sm:w-52" />
         </div>
       </div>
-
       <div id="library-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 4: LOG -->
     <section id="tab-log" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm">
@@ -374,14 +323,10 @@
           <div id="stat-week" class="text-2xl font-black mt-1">0회</div>
         </div>
       </div>
-
-      <!-- 7-day bar chart -->
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
         <h3 class="text-sm font-bold mb-4">최근 7일 운동 시간(분)</h3>
         <div id="week-bars" class="grid grid-cols-7 gap-2 items-end h-36 pt-4"></div>
       </div>
-
-      <!-- Export / Import Controls -->
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 class="text-sm font-bold">데이터 백업 (로컬 저장소)</h3>
@@ -396,8 +341,6 @@
           <button id="btn-clear-log" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">기록 초기화</button>
         </div>
       </div>
-
-      <!-- Clear confirm inline modal -->
       <div id="clear-confirm-box" class="hidden rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-4 flex flex-wrap items-center justify-between gap-3">
         <p class="text-xs sm:text-sm font-medium text-rose-800 dark:text-rose-200">저장된 모든 운동 기록을 삭제할까요? 이 작업은 되돌릴 수 없습니다.</p>
         <div class="flex gap-2">
@@ -405,8 +348,6 @@
           <button id="btn-clear-confirm" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-500">삭제 확인</button>
         </div>
       </div>
-
-      <!-- History List -->
       <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
         <h3 class="text-sm font-bold mb-3">완료 기록 내역</h3>
         <div id="log-list" class="space-y-2.5"></div>
@@ -416,1221 +357,607 @@
 
   <footer class="border-t border-slate-200 dark:border-slate-800 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400 space-y-1">
     <p>본 앱은 일반 운동 안내 도구이며 의학적 진단·재활 처방을 대체하지 않습니다. 관절 통증이나 어지러움이 있으면 즉시 중단하세요.</p>
-    <p>MIT License · 100% 클라이언트 사이드 · 검증된 YouTube 자세 가이드 10편 수록 · 개인정보 수집 없음</p>
+    <p>MIT License · 100% 클라이언트 사이드 · 자세 도해 SVG 10종 + oEmbed 검증 YouTube 가이드 10편</p>
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. VERIFIED YOUTUBE POSTURE EXERCISE DATABASE (10 REAL VERIFIED VIDEOS)
-    // =========================================================================
-    const EXERCISES = [
-      {
-        id: 'pushup',
-        name: '푸시업',
-        en: 'Push-up',
-        category: 'upper',
-        categoryLabel: '상체',
-        lowImpact: true,
-        difficulty: 2,
-        videoId: '-_DUjHxgmWk',
-        videoTitle: "'팔굽혀펴기' 의 정석. 가장 \"완벽한 푸쉬업\" 자세 배우기 교본",
-        channel: '바벨라토르 홈트레이닝 BARBELLATOR',
-        duration: '4:18',
-        cue: '허리가 꺾이지 않게 복부와 엉덩이에 힘을 주고 몸을 일직선으로 유지하세요.',
-        checklist: [
-          '손은 어깨너비보다 약간 넓게 두고 팔꿈치는 몸통과 약 45도 각도로 접기',
-          '머리부터 발뒤꿈치까지 일직선을 유지하며 복부·둔근 긴장 유지',
-          '반동 없이 가슴이 바닥 가까이 내려갔다가 바닥을 끝까지 밀어 올리기'
-        ],
-        mistakes: [
-          '허리가 아래로 처지거나 엉덩이만 위로 솟는 자세',
-          '팔꿈치가 옆으로 90도 가까이 벌어져 어깨에 부담이 가는 자세',
-          '턱이 앞으로 빠지며 목만 먼저 바닥에 내려가는 반쪽 가동범위'
-        ],
-        variants: {
-          regression: '인클라인 푸시업 (벽/테이블) 또는 무릎 푸시업',
-          standard: '기본 푸시업',
-          progression: '템포 푸시업 (3초 천천히 하강) 또는 다이아몬드 푸시업'
-        }
-      },
-      {
-        id: 'squat',
-        name: '맨몸 스쿼트',
-        en: 'Bodyweight Squat',
-        category: 'lower',
-        categoryLabel: '하체',
-        lowImpact: true,
-        difficulty: 1,
-        videoId: 'fy9URmTqNio',
-        videoTitle: '스쿼트 잘못된 방식을 제대로 알려주고 이해하고 쉽게 하는 스쿼트 자세 교정 방법',
-        channel: '운동가이더',
-        duration: '12:21',
-        cue: '발바닥 전체로 지면을 밀면서 무릎이 발끝 방향을 따라가게 앉으세요.',
-        checklist: [
-          '발은 어깨너비 정도로 벌리고 발끝은 살짝 바깥(15~20도)을 향하기',
-          '엉덩이와 무릎이 동시에 접히며 발바닥 중앙에 무게중심 유지',
-          '무릎이 안쪽으로 모이지 않게 유지하고 척추 중립 상태로 일어나기'
-        ],
-        mistakes: [
-          '무릎이 안쪽으로 무너지며(외반) 올라오는 동작',
-          '뒤꿈치가 들리면서 발끝에만 체중이 쏠리는 자세',
-          '허리가 과하게 말리거나 과신전되어 허리에 부담을 주는 자세'
-        ],
-        variants: {
-          regression: '체어 스쿼트 (의자에 엉덩이 터치 후 일어나기)',
-          standard: '맨몸 풀 스쿼트',
-          progression: '3초 정지 퍼즈 스쿼트 또는 템포 스쿼트'
-        }
-      },
-      {
-        id: 'plank',
-        name: '플랭크',
-        en: 'Plank',
-        category: 'core',
-        categoryLabel: '코어',
-        lowImpact: true,
-        difficulty: 1,
-        videoId: 'SIO3FQPlqN4',
-        videoTitle: '온국민 근육부자 프로젝트 #4: 플랭크',
-        channel: '정선근 TV',
-        duration: '12:55',
-        cue: '어깨로 바닥을 밀어내고 배꼽을 등 쪽으로 당겨 허리가 꺾이지 않게 버티세요.',
-        checklist: [
-          '팔꿈치는 어깨 바로 아래에 수직으로 위치시키기',
-          '시선은 양손 사이 바닥을 바라보며 목과 척추 일직선 유지',
-          '복부와 엉덩이를 함께 조여 골반이 아래로 처지지 않게 고정'
-        ],
-        mistakes: [
-          '허리가 U자로 꺼지면서 요추에 압박이 몰리는 자세',
-          '엉덩이를 너무 높이 들어 삼각형(피라미드) 모양이 되는 자세',
-          '숨을 참고 어깨가 귀 쪽으로 으쓱 올라가는 자세'
-        ],
-        variants: {
-          regression: '무릎 플랭크 또는 높은 지지대 플랭크',
-          standard: '포암(팔꿈치) 플랭크',
-          progression: '한쪽 다리 살짝 들기 플랭크 (교대)'
-        }
-      },
-      {
-        id: 'reverse_lunge',
-        name: '리버스 런지',
-        en: 'Reverse Lunge',
-        category: 'lower',
-        categoryLabel: '하체',
-        lowImpact: true,
-        difficulty: 2,
-        videoId: '-Nr6dqEvz3Q',
-        videoTitle: 'How To Do A Reverse Lunge Correctly',
-        channel: 'Jack Hanrahan Fitness',
-        duration: '8:21',
-        cue: '발을 뒤로 부드럽게 내딛고 앞발 뒤꿈치와 엉덩이 힘으로 밀어 올라오세요.',
-        checklist: [
-          '한 발을 뒤로 충분히 뻗으며 양발 간격을 골반 너비로 유지',
-          '앞쪽 발바닥을 단단히 고정하고 앞무릎이 안쪽으로 말리지 않게 조절',
-          '뒷무릎이 바닥 가까이 부드럽게 내려간 뒤 앞발로 밀어 복귀'
-        ],
-        mistakes: [
-          '양발이 일직선 위에 놓여 좌우 균형이 무너지는 자세',
-          '뒷무릎을 바닥에 세게 쿵 내려놓는 충격 동작 (소음 주의)',
-          '상체가 앞으로 심하게 무너지며 허리로 일어나는 동작'
-        ],
-        variants: {
-          regression: '벽이나 의자를 살짝 짚고 하는 리버스 런지',
-          standard: '교대 맨몸 리버스 런지',
-          progression: '슬로우 하강 + 바닥 직전 2초 정지 리버스 런지'
-        }
-      },
-      {
-        id: 'glute_bridge',
-        name: '글루트 브릿지',
-        en: 'Glute Bridge',
-        category: 'lower',
-        categoryLabel: '하체',
-        lowImpact: true,
-        difficulty: 1,
-        videoId: '9Ej9hh-D0is',
-        videoTitle: '90%가 모르는 브릿지의 정석/통증없는 브릿지',
-        channel: '문쌤재활',
-        duration: '4:49',
-        cue: '허리를 젖히지 말고 엉덩이를 조이면서 골반만 일직선까지 들어 올리세요.',
-        checklist: [
-          '무릎을 세워 발뒤꿈치를 엉덩이에서 편한 거리에 두고 발바닥 고정',
-          '갈비뼈가 들리지 않게 복부에 가볍게 힘을 준 상태로 출발',
-          '뒤꿈치로 지면을 밀어 어깨-골반-무릎이 일직선이 될 때 1초 정지'
-        ],
-        mistakes: [
-          '엉덩이 대신 허리를 과하게 아치형으로 꺾어 올리는 자세',
-          '허벅지 뒤(햄스트링)나 무릎에만 힘이 쏠려 쥐가 나는 발 위치',
-          '올라갈 때 무릎이 안쪽으로 모이거나 바깥으로 크게 벌어지는 자세'
-        ],
-        variants: {
-          regression: '가동범위를 줄인 미니 브릿지 (2초 수축)',
-          standard: '양발 글루트 브릿지',
-          progression: '한 다리(싱글 레그) 글루트 브릿지 교대'
-        }
-      },
-      {
-        id: 'bird_dog',
-        name: '버드독',
-        en: 'Bird Dog',
-        category: 'core',
-        categoryLabel: '코어',
-        lowImpact: true,
-        difficulty: 1,
-        videoId: '-FKTj_-66NI',
-        videoTitle: '[버드독] 코어 운동 이렇게 하면 하나도 효과 없습니다',
-        channel: '한의사트레이너',
-        duration: '6:58',
-        cue: '팔과 다리를 높이 드는 것보다 허리가 돌아가지 않게 길게 뻗으세요.',
-        checklist: [
-          '손목은 어깨 아래, 무릎은 골반 아래에 둔 네발기기 자세로 시작',
-          '반대쪽 팔과 다리를 수평으로 길게 뻗으며 몸통 회전 최소화',
-          '끝 지점에서 2~3초 멈춘 뒤 천천히 제자리로 돌아와 교대'
-        ],
-        mistakes: [
-          '다리를 너무 높이 차 올려 허리가 꺾이는 자세',
-          '팔·다리를 들 때 골반이 한쪽으로 돌아가거나 기울어지는 자세',
-          '시선이 정면으로 들려 목 뒤가 꺾이는 자세'
-        ],
-        variants: {
-          regression: '팔만 또는 다리만 하나씩 뻗기',
-          standard: '반대쪽 팔·다리 교대 버드독 (2~3초 홀드)',
-          progression: '팔꿈치와 무릎 터치 후 재확장 버드독 (천천히)'
-        }
-      },
-      {
-        id: 'inverted_row',
-        name: '인버티드 로우 (문틀 등운동)',
-        en: 'Doorframe / Inverted Row',
-        category: 'upper',
-        categoryLabel: '상체',
-        lowImpact: true,
-        difficulty: 2,
-        videoId: 'x6-ylNey98A',
-        videoTitle: '운동기구없이 창의적인 등 홈트 8가지. 풀업바 장비 도구 없이 등운동 하는법.',
-        channel: '건지부부',
-        duration: '6:26',
-        cue: '팔만 구부리지 말고 날개뼈를 모으며 가슴을 지지대 쪽으로 당기세요.',
-        checklist: [
-          '튼튼한 문틀/테이블을 안전하게 확인하고 손잡이(또는 수건) 고정',
-          '머리부터 발끝까지 몸을 일직선으로 유지하며 복부 힘 유지',
-          '당길 때 어깨가 귀에 붙지 않게 내리고 날개뼈를 뒤로 모으기'
-        ],
-        mistakes: [
-          '허리나 반동으로 엉덩이를 튕기며 당겨 올라오는 동작',
-          '어깨가 앞으로 말리고 승모근(목 주변)에만 힘이 들어가는 자세',
-          '고정되지 않은 가구·문틀에 체중을 싣는 안전 부주의'
-        ],
-        variants: {
-          regression: '몸을 더 세운 도어 프레임 로우 또는 수건 로우',
-          standard: '문틀/테이블 인버티드 로우 (무릎 굽힘)',
-          progression: '다리를 쭉 편 인버티드 로우 (정점에서 2초 정지)'
-        }
-      },
-      {
-        id: 'pike_pushup',
-        name: '파이크 푸시업',
-        en: 'Pike Push-up',
-        category: 'upper',
-        categoryLabel: '상체',
-        lowImpact: true,
-        difficulty: 3,
-        videoId: 'XMQo6XZwaoc',
-        videoTitle: '기구없이 할 수 있는 가장 강력한 어깨 운동 | 파이크 푸쉬 업',
-        channel: 'Master Choi',
-        duration: '15:19',
-        cue: '머리가 양손보다 앞쪽을 향하는 삼각형 궤적으로 천천히 내려가세요.',
-        checklist: [
-          '엉덩이를 높이 들어 몸을 거꾸로 된 V자(파이크) 형태로 세팅',
-          '팔꿈치가 옆으로 과하게 벌어지지 않게 사선 방향 유지',
-          '이마가 양손 앞 삼각형 지점에 가까워졌다가 끝까지 밀어 올리기'
-        ],
-        mistakes: [
-          '팔꿈치가 바깥으로 크게 돌아 어깨 전면 충돌을 유발하는 자세',
-          '머리가 손 사이 일직선으로만 떨어져 가동범위가 막히는 자세',
-          '밀어 올릴 때 날개뼈를 끝까지 밀지 않고 어깨를 움츠리는 자세'
-        ],
-        variants: {
-          regression: '무릎을 살짝 굽힌 파이크 홀드 또는 인클라인 푸시업',
-          standard: '바닥 파이크 푸시업',
-          progression: '발을 낮은 단(계단/박스)에 올린 엘리베이티드 파이크 푸시업'
-        }
-      },
-      {
-        id: 'dead_bug',
-        name: '데드버그',
-        en: 'Dead Bug',
-        category: 'core',
-        categoryLabel: '코어',
-        lowImpact: true,
-        difficulty: 1,
-        videoId: 'dzs4bADSVN0',
-        videoTitle: '전문가 추천! 허리디스크 예방하는 데드버그 운동!',
-        channel: '건강의학전문채널 하이닥',
-        duration: '6:57',
-        cue: '팔·다리를 뻗는 동안 허리가 바닥에서 뜨지 않게 지그시 눌러 붙이세요.',
-        checklist: [
-          '등을 대고 누워 팔은 천장, 무릎과 고관절은 90도로 들기',
-          '숨을 내쉬면서 반대쪽 팔·다리를 허리가 뜨지 않는 범위까지만 뻗기',
-          '천천히 시작 자세로 돌아온 뒤 반대쪽을 리듬감 있게 교대'
-        ],
-        mistakes: [
-          '팔·다리를 바닥 가까이 내리다 허리가 아치형으로 들뜨는 자세',
-          '숨을 참고 빠른 속도로 팔다리만 흔드는 동작',
-          '양쪽 무릎 간격이 무너지거나 목에 힘이 과하게 들어가는 자세'
-        ],
-        variants: {
-          regression: '다리만 하나씩 내리는 힐 탭(Heel Tap)',
-          standard: '기본 반대쪽 팔·다리 교대 데드버그',
-          progression: '뻗은 상태에서 2초 정지 데드버그'
-        }
-      },
-      {
-        id: 'hollow_hold',
-        name: '할로우 바디 홀드',
-        en: 'Hollow Body Hold',
-        category: 'core',
-        categoryLabel: '코어',
-        lowImpact: true,
-        difficulty: 3,
-        videoId: 'HMb8Ald7p3w',
-        videoTitle: '코어운동, 아직도 플랭크만 하세요?',
-        channel: '바벨라토르 홈트레이닝 BARBELLATOR',
-        duration: '7:10',
-        cue: '허리가 뜨면 다리를 더 높게 들거나 무릎을 굽혀 허리를 바닥에 고정하세요.',
-        checklist: [
-          '골반을 살짝 뒤로 말아(후방경사) 허리 아래 빈 공간을 없애기',
-          '날개뼈를 바닥에서 가볍게 띄우고 턱은 당겨 목 긴장 완화',
-          '호흡을 멈추지 않고 복부 긴장을 유지하며 정해진 시간 버티기'
-        ],
-        mistakes: [
-          '허리가 바닥에서 크게 떠서 복부 대신 허리 근육으로 버티는 자세',
-          '무릎이 구부러지지 않게 버티려다 다리를 과하게 내려 골반이 말림',
-          '어깨가 아니라 목만 앞으로 꺾어 들어 올려 목 통증을 유발하는 자세'
-        ],
-        variants: {
-          regression: '턱 할로우 (무릎을 가슴 쪽으로 당겨 유지)',
-          standard: '팔을 옆으로 뻗은 하프 할로우 또는 한 다리 할로우',
-          progression: '풀 할로우 바디 홀드 (팔·다리 모두 길게 신전)'
-        }
-      }
-    ];
-
-    const EX_MAP = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
-
-    // =========================================================================
-    // 2. STATE & LOCALSTORAGE HELPERS
-    // =========================================================================
-    const STORAGE_KEY_LOG = 'bfc_workout_logs_v1';
-    const STORAGE_KEY_PREFS = 'bfc_prefs_v1';
-
-    function safeGet(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-    function safeSet(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    function svgFrame(leftTitle, rightTitle, leftBody, rightBody) {
+      return `
+        <svg class="posture-svg w-full h-auto rounded-xl" viewBox="0 0 640 230" role="img" aria-label="${leftTitle} 및 ${rightTitle} 자세 도해">
+          <rect x="6" y="6" width="308" height="218" rx="14" class="fill-white dark:fill-slate-900 stroke-slate-200 dark:stroke-slate-800" stroke-width="1.5"/>
+          <rect x="326" y="6" width="308" height="218" rx="14" class="fill-white dark:fill-slate-900 stroke-emerald-300 dark:stroke-emerald-900" stroke-width="1.5"/>
+          <text x="20" y="28" font-size="11" font-weight="700" class="fill-slate-500 dark:fill-slate-400">시작 자세 · START</text>
+          <text x="340" y="28" font-size="11" font-weight="700" fill="#10b981">핵심 자세 · ${rightTitle}</text>
+          <line x1="22" y1="194" x2="298" y2="194" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="2" stroke-linecap="round"/>
+          <line x1="342" y1="194" x2="618" y2="194" class="stroke-slate-300 dark:stroke-slate-700" stroke-width="2" stroke-linecap="round"/>
+          ${leftBody}
+          ${rightBody}
+        </svg>
+      `;
     }
 
-    const state = {
-      tab: 'generator',
-      theme: 'dark',
-      soundOn: true,
-      voiceOn: true,
-      config: {
-        level: 'elementary',
-        duration: 15,
-        focus: 'full',
-        lowImpact: true
-      },
-      routine: [],
-      currentIndex: 0,
-      mode: 'transition',
-      timeLeft: 10,
-      modeTotal: 10,
-      isRunning: false,
-      timerId: null,
-      lastVideoId: null,
-      wakeLock: null,
-      logs: safeGet(STORAGE_KEY_LOG, [])
+    const POSTURE_SVGS = {
+      pushup: svgFrame(
+        '푸시업', '하강 (BOTTOM)',
+        `<line x1="65" y1="168" x2="245" y2="95" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+         <line x1="70" y1="191" x2="70" y2="176" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round"/>
+         <line x1="70" y1="178" x2="152" y2="138" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="152" y1="138" x2="230" y2="104" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <line x1="226" y1="112" x2="236" y2="190" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round"/>
+         <circle cx="250" cy="96" r="13" class="fill-slate-700 dark:fill-slate-200"/>
+         <text x="148" y="88" font-size="10.5" font-weight="700" fill="#10b981">몸통 일직선 유지</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">어깨 아래 손목 수직 · 복부/둔근 긴장</text>`,
+        `<line x1="382" y1="184" x2="572" y2="154" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+         <line x1="386" y1="191" x2="386" y2="176" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round"/>
+         <line x1="386" y1="180" x2="470" y2="168" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="470" y1="168" x2="550" y2="156" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <polyline points="546,158 518,142 548,190" fill="none" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+         <circle cx="572" cy="152" r="13" class="fill-slate-700 dark:fill-slate-200"/>
+         <path d="M472 132 L472 158" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+         <polygon points="467,154 477,154 472,163" fill="#ef4444"/>
+         <text x="434" y="126" font-size="10" font-weight="700" fill="#ef4444">허리 처짐 주의!</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">팔꿈치 45° · 가슴을 바닥 가까이 컨트롤</text>`
+      ),
+      squat: svgFrame(
+        '맨몸 스쿼트', '하강 (BOTTOM)',
+        `<line x1="158" y1="54" x2="158" y2="192" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 4"/>
+         <circle cx="158" cy="68" r="13" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="158" y1="81" x2="158" y2="132" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <line x1="158" y1="132" x2="158" y2="190" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="154" y1="192" x2="176" y2="192" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="7" stroke-linecap="round"/>
+         <line x1="158" y1="94" x2="192" y2="108" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="6" stroke-linecap="round"/>
+         <text x="178" y="64" font-size="10.5" font-weight="700" fill="#10b981">척추 중립</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">발 어깨너비 · 발끝 살짝 바깥 15~20°</text>`,
+        `<line x1="510" y1="84" x2="510" y2="192" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 4"/>
+         <line x1="438" y1="152" x2="492" y2="86" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+         <circle cx="496" cy="74" r="13" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="488" y1="86" x2="444" y2="148" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <line x1="444" y1="148" x2="508" y2="146" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="508" y1="146" x2="494" y2="190" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="488" y1="192" x2="516" y2="192" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="7" stroke-linecap="round"/>
+         <line x1="480" y1="96" x2="530" y2="96" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="6" stroke-linecap="round"/>
+         <path d="M474 176 L484 188" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+         <text x="364" y="176" font-size="10" font-weight="700" fill="#ef4444">뒤꿈치 들림 주의</text>
+         <text x="515" y="128" font-size="10" font-weight="700" fill="#10b981">무릎=발끝 방향</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">엉덩이+무릎 동시 접기 · 발바닥 전체 지지</text>`
+      ),
+      plank: svgFrame(
+        '플랭크', '홀드 (HOLD)',
+        `<circle cx="244" cy="118" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="230" y1="126" x2="146" y2="146" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="10" stroke-linecap="round"/>
+         <line x1="146" y1="146" x2="112" y2="188" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round"/>
+         <polyline points="222,128 218,188 248,188" fill="none" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+         <text x="88" y="114" font-size="10.5" font-weight="700" fill="#10b981">팔꿈치=어깨 아래 수직</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">입문 시 무릎 플랭크로 정렬 먼저 익히기</text>`,
+        `<line x1="380" y1="168" x2="574" y2="128" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+         <line x1="384" y1="190" x2="384" y2="174" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round"/>
+         <line x1="384" y1="176" x2="466" y2="154" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="466" y1="154" x2="544" y2="136" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <polyline points="536,138 536,188 566,188" fill="none" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+         <circle cx="566" cy="128" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <path d="M466 102 L466 140" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+         <polygon points="461,136 471,136 466,145" fill="#ef4444"/>
+         <text x="415" y="96" font-size="10" font-weight="700" fill="#ef4444">허리 U자 꺼짐 주의</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">시선은 양손 사이 바닥 · 복부와 엉덩이 조이기</text>`
+      ),
+      reverse_lunge: svgFrame(
+        '리버스 런지', '하강 (BOTTOM)',
+        `<circle cx="158" cy="68" r="13" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="158" y1="81" x2="158" y2="134" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <line x1="152" y1="134" x2="152" y2="190" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round"/>
+         <line x1="164" y1="134" x2="164" y2="190" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="8" stroke-linecap="round"/>
+         <path d="M148 164 L106 164" stroke="#10b981" stroke-width="2" stroke-dasharray="4 3"/>
+         <polygon points="110,159 110,169 101,164" fill="#10b981"/>
+         <text x="64" y="156" font-size="10" font-weight="700" fill="#10b981">뒤로 한 걸음</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">양발 골반 너비로 벌려 균형 잡기</text>`,
+        `<line x1="518" y1="132" x2="518" y2="192" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 4"/>
+         <circle cx="480" cy="78" r="13" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="478" y1="91" x2="468" y2="142" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <polyline points="468,142 520,144 516,190" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+         <polyline points="468,142 436,182 394,166" fill="none" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+         <line x1="392" y1="166" x2="392" y2="190" class="stroke-slate-500 dark:stroke-slate-400" stroke-width="7" stroke-linecap="round"/>
+         <path d="M436 160 L436 178" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 2"/>
+         <text x="352" y="128" font-size="10" font-weight="700" fill="#ef4444">뒷무릎 쿵 찍기 주의</text>
+         <text x="526" y="148" font-size="10" font-weight="700" fill="#10b981">90°</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">앞발 뒤꿈치+엉덩이 힘으로 부드럽게 밀기</text>`
+      ),
+      glute_bridge: svgFrame(
+        '글루트 브릿지', '수축 (HOLD)',
+        `<circle cx="72" cy="176" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="84" y1="184" x2="174" y2="184" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <polyline points="174,184 214,132 238,188" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+         <text x="112" y="146" font-size="10.5" font-weight="700" fill="#10b981">허리 바닥 밀착</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">무릎 세우고 발뒤꿈치 고정 · 복부 가볍게 긴장</text>`,
+        `<line x1="418" y1="182" x2="538" y2="122" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+         <circle cx="394" cy="176" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="406" y1="182" x2="486" y2="146" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <polyline points="486,146 538,122 560,188" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M474 106 L474 134" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"/>
+         <polygon points="469,112 479,112 474,102" fill="#ef4444"/>
+         <text x="412" y="96" font-size="10" font-weight="700" fill="#ef4444">허리 과신전 금지</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">어깨-골반-무릎 일직선에서 엉덩이 1초 수축</text>`
+      ),
+      bird_dog: svgFrame(
+        '버드독', '신전 (HOLD)',
+        `<circle cx="222" cy="108" r="11" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="126" y1="122" x2="208" y2="122" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="10" stroke-linecap="round"/>
+         <line x1="126" y1="122" x2="126" y2="188" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round"/>
+         <line x1="202" y1="122" x2="202" y2="188" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round"/>
+         <line x1="90" y1="188" x2="126" y2="188" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="7" stroke-linecap="round"/>
+         <text x="112" y="96" font-size="10.5" font-weight="700" fill="#10b981">손목=어깨 / 무릎=골반</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">네발기기 자세에서 척추 중립 유지</text>`,
+        `<line x1="364" y1="120" x2="594" y2="120" stroke="#10b981" stroke-width="2" stroke-dasharray="5 4"/>
+         <circle cx="534" cy="110" r="11" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="444" y1="122" x2="520" y2="122" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="10" stroke-linecap="round"/>
+         <line x1="520" y1="120" x2="590" y2="118" class="stroke-emerald-500" stroke-width="7" stroke-linecap="round"/>
+         <line x1="444" y1="122" x2="368" y2="122" class="stroke-emerald-500" stroke-width="8" stroke-linecap="round"/>
+         <line x1="448" y1="122" x2="448" y2="188" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round"/>
+         <line x1="516" y1="122" x2="516" y2="188" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round"/>
+         <line x1="414" y1="188" x2="448" y2="188" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="7" stroke-linecap="round"/>
+         <path d="M372 104 L362 82" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+         <text x="342" y="76" font-size="10" font-weight="700" fill="#ef4444">높이 들기(허리꺾임) 주의</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">수평으로 길게 뻗고 2~3초 정지 · 골반 회전 금지</text>`
+      ),
+      inverted_row: svgFrame(
+        '인버티드 로우', '당김 (PULL)',
+        `<rect x="242" y="42" width="12" height="150" rx="4" class="fill-slate-400 dark:fill-slate-600"/>
+         <circle cx="152" cy="86" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="158" y1="98" x2="196" y2="148" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="10" stroke-linecap="round"/>
+         <polyline points="196,148 228,162 232,190" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+         <line x1="168" y1="108" x2="242" y2="96" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="6" stroke-linecap="round"/>
+         <text x="64" y="138" font-size="10" font-weight="700" fill="#10b981">문틀 고정 확인!</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">몸통 일직선 · 팔 뻗은 채 지지대 잡기</text>`,
+        `<rect x="562" y="42" width="12" height="150" rx="4" class="fill-slate-400 dark:fill-slate-600"/>
+         <line x1="504" y1="96" x2="554" y2="188" stroke="#10b981" stroke-width="1.8" stroke-dasharray="5 4"/>
+         <circle cx="508" cy="76" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="510" y1="88" x2="532" y2="142" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="10" stroke-linecap="round"/>
+         <polyline points="532,142 548,162 552,190" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+         <polyline points="514,104 494,116 562,96" fill="none" class="stroke-emerald-500" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M510 56 L510 42" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+         <text x="372" y="88" font-size="10" font-weight="700" fill="#ef4444">어깨 으쓱 주의</text>
+         <text x="380" y="130" font-size="10" font-weight="700" fill="#10b981">날개뼈 모으기</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">가슴을 문틀 쪽으로 당기며 등 근육 수축</text>`
+      ),
+      pike_pushup: svgFrame(
+        '파이크 푸시업', '하강 (BOTTOM)',
+        `<circle cx="196" cy="144" r="11" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="88" y1="190" x2="146" y2="86" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="146" y1="86" x2="212" y2="132" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <line x1="212" y1="132" x2="232" y2="190" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round"/>
+         <text x="118" y="68" font-size="10.5" font-weight="700" fill="#10b981">거꾸로 V자 (힙 UP)</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">어깨-몸통-엉덩이 사선 정렬 세팅</text>`,
+        `<line x1="556" y1="188" x2="588" y2="188" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+         <circle cx="574" cy="168" r="11" class="fill-emerald-500"/>
+         <line x1="408" y1="190" x2="472" y2="96" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round"/>
+         <line x1="472" y1="96" x2="544" y2="152" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <polyline points="544,152 518,162 552,190" fill="none" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M558 140 L574 156" stroke="#10b981" stroke-width="2" stroke-dasharray="3 2"/>
+         <text x="488" y="88" font-size="10" font-weight="700" fill="#10b981">머리=손 앞 삼각형</text>
+         <text x="342" y="138" font-size="10" font-weight="700" fill="#ef4444">팔꿈치 바깥 회전 주의</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">체중을 손 앞으로 이동하며 부드럽게 하강</text>`
+      ),
+      dead_bug: svgFrame(
+        '데드버그', '교대 신전',
+        `<circle cx="88" cy="176" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="100" y1="184" x2="188" y2="184" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <line x1="118" y1="180" x2="118" y2="108" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="6" stroke-linecap="round"/>
+         <polyline points="188,184 188,132 238,132" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+         <text x="166" y="114" font-size="10.5" font-weight="700" fill="#10b981">고관절·무릎 90°</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">허리를 바닥에 지그시 붙여 빈 공간 없애기</text>`,
+        `<circle cx="430" cy="176" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="442" y1="184" x2="526" y2="184" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <line x1="454" y1="180" x2="372" y2="152" class="stroke-emerald-500" stroke-width="6" stroke-linecap="round"/>
+         <line x1="458" y1="180" x2="458" y2="112" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="6" stroke-linecap="round"/>
+         <line x1="526" y1="182" x2="606" y2="162" class="stroke-emerald-500" stroke-width="8" stroke-linecap="round"/>
+         <polyline points="526,184 526,132 568,132" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+         <path d="M484 192 L484 172" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round"/>
+         <text x="438" y="88" font-size="10" font-weight="700" fill="#ef4444">허리 들뜸 주의! (범위 조절)</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">숨 내쉬며 허리가 뜨지 않는 만큼만 뻗기</text>`
+      ),
+      hollow_hold: svgFrame(
+        '할로우 바디 홀드', '바나나 홀드',
+        `<circle cx="102" cy="154" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <path d="M112 164 Q152 192 192 178" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="11" stroke-linecap="round"/>
+         <polyline points="192,178 192,126 226,144" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+         <line x1="126" y1="168" x2="184" y2="152" class="stroke-slate-500 dark:stroke-slate-300" stroke-width="6" stroke-linecap="round"/>
+         <text x="108" y="106" font-size="10.5" font-weight="700" fill="#10b981">턱 할로우 (입문)</text>
+         <text x="20" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">골반 후방경사 · 허리 바닥 밀착 먼저 확보</text>`,
+        `<line x1="454" y1="186" x2="516" y2="186" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+         <path d="M402 138 Q478 206 566 138" fill="none" class="stroke-slate-700 dark:stroke-slate-200" stroke-width="10" stroke-linecap="round"/>
+         <circle cx="426" cy="144" r="12" class="fill-slate-700 dark:fill-slate-200"/>
+         <line x1="418" y1="146" x2="368" y2="112" class="stroke-emerald-500" stroke-width="6" stroke-linecap="round"/>
+         <line x1="556" y1="144" x2="602" y2="112" class="stroke-emerald-500" stroke-width="8" stroke-linecap="round"/>
+         <text x="434" y="88" font-size="10" font-weight="700" fill="#ef4444">허리 뜨면 무릎 굽히기</text>
+         <text x="454" y="172" font-size="9.5" font-weight="700" fill="#10b981">밀착 구간</text>
+         <text x="340" y="214" font-size="10.5" class="fill-slate-600 dark:fill-slate-300">날개뼈 살짝 띄우고 턱 당기기 · 호흡 유지</text>`
+      )
     };
 
-    const savedPrefs = safeGet(STORAGE_KEY_PREFS, null);
-    if (savedPrefs) {
-      state.theme = savedPrefs.theme || 'dark';
-      state.soundOn = typeof savedPrefs.soundOn === 'boolean' ? savedPrefs.soundOn : true;
-      state.voiceOn = typeof savedPrefs.voiceOn === 'boolean' ? savedPrefs.voiceOn : true;
-      if (savedPrefs.config) state.config = { ...state.config, ...savedPrefs.config };
+    const EXERCISES = [
+      { id:'pushup', name:'푸시업', en:'Push-up', category:'upper', categoryLabel:'상체', lowImpact:true, difficulty:2, videoId:'-_DUjHxgmWk', videoTitle:"'팔굽혀펴기' 의 정석. 가장 \"완벽한 푸쉬업\" 자세 배우기 교본", channel:'바벨라토르 홈트레이닝 BARBELLATOR', duration:'4:18', cue:'허리가 꺾이지 않게 복부와 엉덩이에 힘을 주고 몸을 일직선으로 유지하세요.', checklist:['손은 어깨너비보다 약간 넓게 두고 팔꿈치는 몸통과 약 45도 각도로 접기','머리부터 발뒤꿈치까지 일직선을 유지하며 복부·둔근 긴장 유지','반동 없이 가슴이 바닥 가까이 내려갔다가 바닥을 끝까지 밀어 올리기'], mistakes:['허리가 아래로 처지거나 엉덩이만 위로 솟는 자세','팔꿈치가 옆으로 90도 가까이 벌어져 어깨에 부담이 가는 자세','턱이 앞으로 빠지며 목만 먼저 바닥에 내려가는 반쪽 가동범위'], variants:{ regression:'인클라인 푸시업 (벽/테이블) 또는 무릎 푸시업', standard:'기본 푸시업', progression:'템포 푸시업 (3초 천천히 하강) 또는 다이아몬드 푸시업' } },
+      { id:'squat', name:'맨몸 스쿼트', en:'Bodyweight Squat', category:'lower', categoryLabel:'하체', lowImpact:true, difficulty:1, videoId:'fy9URmTqNio', videoTitle:'스쿼트 잘못된 방식을 제대로 알려주고 이해하고 쉽게 하는 스쿼트 자세 교정 방법', channel:'운동가이더', duration:'12:21', cue:'발바닥 전체로 지면을 밀면서 무릎이 발끝 방향을 따라가게 앉으세요.', checklist:['발은 어깨너비 정도로 벌리고 발끝은 살짝 바깥(15~20도)을 향하기','엉덩이와 무릎이 동시에 접히며 발바닥 중앙에 무게중심 유지','무릎이 안쪽으로 모이지 않게 유지하고 척추 중립 상태로 일어나기'], mistakes:['무릎이 안쪽으로 무너지며(외반) 올라오는 동작','뒤꿈치가 들리면서 발끝에만 체중이 쏠리는 자세','허리가 과하게 말리거나 과신전되어 허리에 부담을 주는 자세'], variants:{ regression:'체어 스쿼트 (의자에 엉덩이 터치 후 일어나기)', standard:'맨몸 풀 스쿼트', progression:'3초 정지 퍼즈 스쿼트 또는 템포 스쿼트' } },
+      { id:'plank', name:'플랭크', en:'Plank', category:'core', categoryLabel:'코어', lowImpact:true, difficulty:1, videoId:'SIO3FQPlqN4', videoTitle:'온국민 근육부자 프로젝트 #4: 플랭크', channel:'정선근 TV', duration:'12:55', cue:'어깨로 바닥을 밀어내고 배꼽을 등 쪽으로 당겨 허리가 꺾이지 않게 버티세요.', checklist:['팔꿈치는 어깨 바로 아래에 수직으로 위치시키기','시선은 양손 사이 바닥을 바라보며 목과 척추 일직선 유지','복부와 엉덩이를 함께 조여 골반이 아래로 처지지 않게 고정'], mistakes:['허리가 U자로 꺼지면서 요추에 압박이 몰리는 자세','엉덩이를 너무 높이 들어 삼각형(피라미드) 모양이 되는 자세','숨을 참고 어깨가 귀 쪽으로 으쓱 올라가는 자세'], variants:{ regression:'무릎 플랭크 또는 높은 지지대 플랭크', standard:'포암(팔꿈치) 플랭크', progression:'한쪽 다리 살짝 들기 플랭크 (교대)' } },
+      { id:'reverse_lunge', name:'리버스 런지', en:'Reverse Lunge', category:'lower', categoryLabel:'하체', lowImpact:true, difficulty:2, videoId:'-Nr6dqEvz3Q', videoTitle:'How To Do A Reverse Lunge Correctly', channel:'Jack Hanrahan Fitness', duration:'8:21', cue:'발을 뒤로 부드럽게 내딛고 앞발 뒤꿈치와 엉덩이 힘으로 밀어 올라오세요.', checklist:['한 발을 뒤로 충분히 뻗으며 양발 간격을 골반 너비로 유지','앞쪽 발바닥을 단단히 고정하고 앞무릎이 안쪽으로 말리지 않게 조절','뒷무릎이 바닥 가까이 부드럽게 내려간 뒤 앞발로 밀어 복귀'], mistakes:['양발이 일직선 위에 놓여 좌우 균형이 무너지는 자세','뒷무릎을 바닥에 세게 쿵 내려놓는 충격 동작 (소음 주의)','상체가 앞으로 심하게 무너지며 허리로 일어나는 동작'], variants:{ regression:'벽이나 의자를 살짝 짚고 하는 리버스 런지', standard:'교대 맨몸 리버스 런지', progression:'슬로우 하강 + 바닥 직전 2초 정지 리버스 런지' } },
+      { id:'glute_bridge', name:'글루트 브릿지', en:'Glute Bridge', category:'lower', categoryLabel:'하체', lowImpact:true, difficulty:1, videoId:'9Ej9hh-D0is', videoTitle:'90%가 모르는 브릿지의 정석/통증없는 브릿지', channel:'문쌤재활', duration:'4:49', cue:'허리를 젖히지 말고 엉덩이를 조이면서 골반만 일직선까지 들어 올리세요.', checklist:['무릎을 세워 발뒤꿈치를 엉덩이에서 편한 거리에 두고 발바닥 고정','갈비뼈가 들리지 않게 복부에 가볍게 힘을 준 상태로 출발','뒤꿈치로 지면을 밀어 어깨-골반-무릎이 일직선이 될 때 1초 정지'], mistakes:['엉덩이 대신 허리를 과하게 아치형으로 꺾어 올리는 자세','허벅지 뒤(햄스트링)나 무릎에만 힘이 쏠려 쥐가 나는 발 위치','올라갈 때 무릎이 안쪽으로 모이거나 바깥으로 크게 벌어지는 자세'], variants:{ regression:'가동범위를 줄인 미니 브릿지 (2초 수축)', standard:'양발 글루트 브릿지', progression:'한 다리(싱글 레그) 글루트 브릿지 교대' } },
+      { id:'bird_dog', name:'버드독', en:'Bird Dog', category:'core', categoryLabel:'코어', lowImpact:true, difficulty:1, videoId:'-FKTj_-66NI', videoTitle:'[버드독] 코어 운동 이렇게 하면 하나도 효과 없습니다', channel:'한의사트레이너', duration:'6:58', cue:'팔과 다리를 높이 드는 것보다 허리가 돌아가지 않게 길게 뻗으세요.', checklist:['손목은 어깨 아래, 무릎은 골반 아래에 둔 네발기기 자세로 시작','반대쪽 팔과 다리를 수평으로 길게 뻗으며 몸통 회전 최소화','끝 지점에서 2~3초 멈춘 뒤 천천히 제자리로 돌아와 교대'], mistakes:['다리를 너무 높이 차 올려 허리가 꺾이는 자세','팔·다리를 들 때 골반이 한쪽으로 돌아가거나 기울어지는 자세','시선이 정면으로 들려 목 뒤가 꺾이는 자세'], variants:{ regression:'팔만 또는 다리만 하나씩 뻗기', standard:'반대쪽 팔·다리 교대 버드독 (2~3초 홀드)', progression:'팔꿈치와 무릎 터치 후 재확장 버드독 (천천히)' } },
+      { id:'inverted_row', name:'인버티드 로우 (문틀 등운동)', en:'Doorframe / Inverted Row', category:'upper', categoryLabel:'상체', lowImpact:true, difficulty:2, videoId:'x6-ylNey98A', videoTitle:'운동기구없이 창의적인 등 홈트 8가지. 풀업바 장비 도구 없이 등운동 하는법.', channel:'건지부부', duration:'6:26', cue:'팔만 구부리지 말고 날개뼈를 모으며 가슴을 지지대 쪽으로 당기세요.', checklist:['튼튼한 문틀/테이블을 안전하게 확인하고 손잡이(또는 수건) 고정','머리부터 발끝까지 몸을 일직선으로 유지하며 복부 힘 유지','당길 때 어깨가 귀에 붙지 않게 내리고 날개뼈를 뒤로 모으기'], mistakes:['허리나 반동으로 엉덩이를 튕기며 당겨 올라오는 동작','어깨가 앞으로 말리고 승모근(목 주변)에만 힘이 들어가는 자세','고정되지 않은 가구·문틀에 체중을 싣는 안전 부주의'], variants:{ regression:'몸을 더 세운 도어 프레임 로우 또는 수건 로우', standard:'문틀/테이블 인버티드 로우 (무릎 굽힘)', progression:'다리를 쭉 편 인버티드 로우 (정점에서 2초 정지)' } },
+      { id:'pike_pushup', name:'파이크 푸시업', en:'Pike Push-up', category:'upper', categoryLabel:'상체', lowImpact:true, difficulty:3, videoId:'XMQo6XZwaoc', videoTitle:'기구없이 할 수 있는 가장 강력한 어깨 운동 | 파이크 푸쉬 업', channel:'Master Choi', duration:'15:19', cue:'머리가 양손보다 앞쪽을 향하는 삼각형 궤적으로 천천히 내려가세요.', checklist:['엉덩이를 높이 들어 몸을 거꾸로 된 V자(파이크) 형태로 세팅','팔꿈치가 옆으로 과하게 벌어지지 않게 사선 방향 유지','이마가 양손 앞 삼각형 지점에 가까워졌다가 끝까지 밀어 올리기'], mistakes:['팔꿈치가 바깥으로 크게 돌아 어깨 전면 충돌을 유발하는 자세','머리가 손 사이 일직선으로만 떨어져 가동범위가 막히는 자세','밀어 올릴 때 날개뼈를 끝까지 밀지 않고 어깨를 움츠리는 자세'], variants:{ regression:'무릎을 살짝 굽힌 파이크 홀드 또는 인클라인 푸시업', standard:'바닥 파이크 푸시업', progression:'발을 낮은 단(계단/박스)에 올린 엘리베이티드 파이크 푸시업' } },
+      { id:'dead_bug', name:'데드버그', en:'Dead Bug', category:'core', categoryLabel:'코어', lowImpact:true, difficulty:1, videoId:'dzs4bADSVN0', videoTitle:'전문가 추천! 허리디스크 예방하는 데드버그 운동!', channel:'건강의학전문채널 하이닥', duration:'6:57', cue:'팔·다리를 뻗는 동안 허리가 바닥에서 뜨지 않게 지그시 눌러 붙이세요.', checklist:['등을 대고 누워 팔은 천장, 무릎과 고관절은 90도로 들기','숨을 내쉬면서 반대쪽 팔·다리를 허리가 뜨지 않는 범위까지만 뻗기','천천히 시작 자세로 돌아온 뒤 반대쪽을 리듬감 있게 교대'], mistakes:['팔·다리를 바닥 가까이 내리다 허리가 아치형으로 들뜨는 자세','숨을 참고 빠른 속도로 팔다리만 흔드는 동작','양쪽 무릎 간격이 무너지거나 목에 힘이 과하게 들어가는 자세'], variants:{ regression:'다리만 하나씩 내리는 힐 탭(Heel Tap)', standard:'기본 반대쪽 팔·다리 교대 데드버그', progression:'뻗은 상태에서 2초 정지 데드버그' } },
+      { id:'hollow_hold', name:'할로우 바디 홀드', en:'Hollow Body Hold', category:'core', categoryLabel:'코어', lowImpact:true, difficulty:3, videoId:'HMb8Ald7p3w', videoTitle:'코어운동, 아직도 플랭크만 하세요?', channel:'바벨라토르 홈트레이닝 BARBELLATOR', duration:'7:10', cue:'허리가 뜨면 다리를 더 높게 들거나 무릎을 굽혀 허리를 바닥에 고정하세요.', checklist:['골반을 살짝 뒤로 말아(후방경사) 허리 아래 빈 공간을 없애기','날개뼈를 바닥에서 가볍게 띄우고 턱은 당겨 목 긴장 완화','호흡을 멈추지 않고 복부 긴장을 유지하며 정해진 시간 버티기'], mistakes:['허리가 바닥에서 크게 떠서 복부 대신 허리 근육으로 버티는 자세','무릎이 구부러지지 않게 버티려다 다리를 과하게 내려 골반이 말림','어깨가 아니라 목만 앞으로 꺾어 들어 올려 목 통증을 유발하는 자세'], variants:{ regression:'턱 할로우 (무릎을 가슴 쪽으로 당겨 유지)', standard:'팔을 옆으로 뻗은 하프 할로우 또는 한 다리 할로우', progression:'풀 할로우 바디 홀드 (팔·다리 모두 길게 신전)' } }
+    ];
+    const EX_MAP = Object.fromEntries(EXERCISES.map(e => [e.id, e]));
+
+    const STORAGE_KEY_LOG = 'bfc_workout_logs_v1';
+    const STORAGE_KEY_PREFS = 'bfc_prefs_v1';
+    function safeGet(k, fb){ try{ const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; }catch{ return fb; } }
+    function safeSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch{} }
+
+    const state = {
+      tab:'generator', theme:'dark', soundOn:true, voiceOn:true, useNoCookie:false,
+      config:{ level:'elementary', duration:15, focus:'full', lowImpact:true },
+      routine:[], currentIndex:0, mode:'transition', timeLeft:10, modeTotal:10,
+      isRunning:false, timerId:null, lastVideoKey:null, wakeLock:null, logs:safeGet(STORAGE_KEY_LOG, [])
+    };
+    const sp = safeGet(STORAGE_KEY_PREFS, null);
+    if(sp){
+      state.theme = sp.theme || 'dark';
+      state.soundOn = typeof sp.soundOn === 'boolean' ? sp.soundOn : true;
+      state.voiceOn = typeof sp.voiceOn === 'boolean' ? sp.voiceOn : true;
+      state.useNoCookie = !!sp.useNoCookie;
+      if(sp.config) state.config = { ...state.config, ...sp.config };
+    }
+    function savePrefs(){ safeSet(STORAGE_KEY_PREFS, { theme:state.theme, soundOn:state.soundOn, voiceOn:state.voiceOn, useNoCookie:state.useNoCookie, config:state.config }); }
+
+    function buildEmbedUrl(videoId){
+      const host = state.useNoCookie ? 'https://www.youtube-nocookie.com' : 'https://www.youtube.com';
+      const params = new URLSearchParams({ rel:'0', playsinline:'1', autoplay:'1' });
+      try {
+        if (window.location && window.location.protocol && window.location.protocol.startsWith('http') && window.location.origin !== 'null') {
+          params.set('origin', window.location.origin);
+        }
+      } catch {}
+      return `${host}/embed/${videoId}?${params.toString()}`;
     }
 
-    function savePrefs() {
-      safeSet(STORAGE_KEY_PREFS, {
-        theme: state.theme,
-        soundOn: state.soundOn,
-        voiceOn: state.voiceOn,
-        config: state.config
-      });
+    function createVideoFacadeHtml(ex, containerId){
+      const thumb = `https://i.ytimg.com/vi/${ex.videoId}/hqdefault.jpg`;
+      const watchUrl = `https://www.youtube.com/watch?v=${ex.videoId}`;
+      return `
+        <div class="relative w-full h-full group bg-slate-900" data-vid="${ex.videoId}" data-container="${containerId}">
+          <img src="${thumb}" alt="${escapeHtml(ex.name)} 유튜브 자세 영상 썸네일"
+            class="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition duration-200" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent flex flex-col items-center justify-center p-4 gap-3 text-center">
+            <button type="button" data-embed-id="${ex.videoId}" data-target="${containerId}"
+              class="btn-play-embed inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold shadow-lg transition transform group-hover:scale-105">
+              <span>▶</span><span>영상 재생 (임베드)</span>
+            </button>
+            <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-[11px] font-semibold border border-white/25 transition">
+              YouTube에서 바로 열기 ↗
+            </a>
+          </div>
+        </div>
+      `;
     }
 
-    // =========================================================================
-    // 3. AUDIO (WEB AUDIO BEEP) & KOREAN VOICE (WEB SPEECH API)
-    // =========================================================================
+    function mountEmbedIframe(targetEl, videoId, title){
+      targetEl.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.className = 'w-full h-full';
+      iframe.src = buildEmbedUrl(videoId);
+      iframe.title = `${title} 자세 가이드`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.allowFullscreen = true;
+      targetEl.appendChild(iframe);
+    }
+
     let audioCtx = null;
-    function ensureAudio() {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-      } catch {}
+    function ensureAudio(){ try{ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); }catch{} }
+    function beep(freq=880, dur=0.12, type='sine', gainVal=0.08){
+      if(!state.soundOn) return;
+      try{ ensureAudio(); if(!audioCtx) return; const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type; o.frequency.value=freq; g.gain.value=gainVal; o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+dur); o.stop(audioCtx.currentTime+dur+0.02); }catch{}
     }
+    function playFanfare(){ if(!state.soundOn) return; [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>beep(f,0.22,'triangle',0.09),i*120)); }
+    function speak(text){ if(!state.voiceOn) return; try{ if(!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=1.02; window.speechSynthesis.speak(u); }catch{} }
+    function stopSpeech(){ try{ if('speechSynthesis' in window) window.speechSynthesis.cancel(); }catch{} }
+    async function requestWakeLock(){ try{ if('wakeLock' in navigator && !state.wakeLock){ state.wakeLock=await navigator.wakeLock.request('screen'); state.wakeLock.addEventListener('release',()=>{state.wakeLock=null;}); } }catch{} }
+    function releaseWakeLock(){ try{ if(state.wakeLock){ state.wakeLock.release(); state.wakeLock=null; } }catch{} }
 
-    function beep(freq = 880, dur = 0.12, type = 'sine', gainVal = 0.08) {
-      if (!state.soundOn) return;
-      try {
-        ensureAudio();
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.value = gainVal;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-        osc.stop(audioCtx.currentTime + dur + 0.02);
-      } catch {}
-    }
-
-    function playFanfare() {
-      if (!state.soundOn) return;
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-        setTimeout(() => beep(f, 0.22, 'triangle', 0.09), i * 120);
-      });
-    }
-
-    function speak(text) {
-      if (!state.voiceOn) return;
-      try {
-        if (!('speechSynthesis' in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'ko-KR';
-        u.rate = 1.02;
-        u.pitch = 1.0;
-        window.speechSynthesis.speak(u);
-      } catch {}
-    }
-
-    function stopSpeech() {
-      try {
-        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      } catch {}
-    }
-
-    async function requestWakeLock() {
-      try {
-        if ('wakeLock' in navigator && !state.wakeLock) {
-          state.wakeLock = await navigator.wakeLock.request('screen');
-          state.wakeLock.addEventListener('release', () => { state.wakeLock = null; });
-        }
-      } catch {}
-    }
-    function releaseWakeLock() {
-      try {
-        if (state.wakeLock) { state.wakeLock.release(); state.wakeLock = null; }
-      } catch {}
-    }
-
-    // =========================================================================
-    // 4. TOAST & UTILS
-    // =========================================================================
     let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
+    function showToast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.add('hidden'),2600); }
+    function fmtMMSS(sec){ const s=Math.max(0,Math.round(sec)); return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+    function escapeHtml(str){ return String(str).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-    function fmtMMSS(sec) {
-      const s = Math.max(0, Math.round(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    // =========================================================================
-    // 5. ROUTINE GENERATOR
-    // =========================================================================
-    function generateRoutine(shuffle = false) {
+    function generateRoutine(shuffle=false){
       const { level, duration, focus, lowImpact } = state.config;
-
-      const presets = {
-        beginner:     { work: 30, rest: 30, transition: 10 },
-        elementary:   { work: 40, rest: 25, transition: 10 },
-        intermediate: { work: 45, rest: 20, transition: 10 }
-      };
+      const presets = { beginner:{work:30,rest:30,transition:10}, elementary:{work:40,rest:25,transition:10}, intermediate:{work:45,rest:20,transition:10} };
       const timing = presets[level] || presets.elementary;
-
       const pools = {
-        full:  ['squat', 'pushup', 'glute_bridge', 'bird_dog', 'reverse_lunge', 'inverted_row', 'plank', 'dead_bug', 'pike_pushup', 'hollow_hold'],
-        upper: ['pushup', 'inverted_row', 'pike_pushup', 'plank', 'bird_dog', 'hollow_hold'],
-        lower: ['squat', 'reverse_lunge', 'glute_bridge', 'bird_dog', 'dead_bug', 'plank'],
-        core:  ['dead_bug', 'bird_dog', 'plank', 'hollow_hold', 'glute_bridge', 'pushup']
+        full:['squat','pushup','glute_bridge','bird_dog','reverse_lunge','inverted_row','plank','dead_bug','pike_pushup','hollow_hold'],
+        upper:['pushup','inverted_row','pike_pushup','plank','bird_dog','hollow_hold'],
+        lower:['squat','reverse_lunge','glute_bridge','bird_dog','dead_bug','plank'],
+        core:['dead_bug','bird_dog','plank','hollow_hold','glute_bridge','pushup']
       };
-
-      let candidates = [...(pools[focus] || pools.full)];
-      if (lowImpact) {
-        candidates = candidates.filter(id => EX_MAP[id].lowImpact);
+      let cands = [...(pools[focus]||pools.full)];
+      if(lowImpact) cands = cands.filter(id=>EX_MAP[id].lowImpact);
+      if(level==='beginner') cands = cands.filter(id=>EX_MAP[id].difficulty<=2);
+      if(shuffle){ for(let i=cands.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [cands[i],cands[j]]=[cands[j],cands[i]]; } }
+      const mainCountMap={10:4,15:5,20:6,30:6}, setsMap={10:2,15:2,20:2,30:3};
+      const picked = cands.slice(0, Math.min(cands.length, mainCountMap[duration]||5));
+      const sets = setsMap[duration]||2;
+      const dv = level==='beginner'?'regression':(level==='intermediate'?'progression':'standard');
+      const items=[];
+      ['bird_dog','glute_bridge'].forEach(id=>items.push({phase:'warmup',phaseLabel:'워밍업',exId:id,variant:'regression',workSec:30,restSec:10,transitionSec:8,setIdx:1,setTotal:1}));
+      for(let s=1;s<=sets;s++){
+        picked.forEach(id=>items.push({phase:'main',phaseLabel:'메인 서킷',exId:id,variant:(level==='intermediate'&&EX_MAP[id].difficulty===3?'standard':dv),workSec:timing.work,restSec:timing.rest,transitionSec:timing.transition,setIdx:s,setTotal:sets}));
       }
-      if (level === 'beginner') {
-        candidates = candidates.filter(id => EX_MAP[id].difficulty <= 2);
-      }
-      if (shuffle) {
-        for (let i = candidates.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-        }
-      }
+      ['dead_bug','bird_dog'].forEach(id=>items.push({phase:'cooldown',phaseLabel:'쿨다운',exId:id,variant:'regression',workSec:30,restSec:10,transitionSec:8,setIdx:1,setTotal:1}));
+      state.routine=items; state.currentIndex=0; state.mode='transition'; state.timeLeft=items[0]?.transitionSec||10; state.modeTotal=state.timeLeft;
+      renderGenerator(); renderWorkoutView(false);
+    }
+    function calcTotalSeconds(){ return state.routine.reduce((a,it,i)=>a+it.transitionSec+it.workSec+(i===state.routine.length-1?0:it.restSec),0); }
 
-      const mainCountMap = { 10: 4, 15: 5, 20: 6, 30: 6 };
-      const setsMap = { 10: 2, 15: 2, 20: 2, 30: 3 };
-      const count = Math.min(candidates.length, mainCountMap[duration] || 5);
-      const sets = setsMap[duration] || 2;
-      const pickedMain = candidates.slice(0, count);
-
-      const defaultVariant = level === 'beginner' ? 'regression' : (level === 'intermediate' ? 'progression' : 'standard');
-
-      const items = [];
-      const warmups = ['bird_dog', 'glute_bridge'];
-      warmups.forEach(id => {
-        items.push({
-          phase: 'warmup',
-          phaseLabel: '워밍업',
-          exId: id,
-          variant: 'regression',
-          workSec: 30,
-          restSec: 10,
-          transitionSec: 8,
-          setIdx: 1,
-          setTotal: 1
-        });
+    function syncSegmentedButtons(){
+      const bind=(id,cur)=>document.querySelectorAll(`#${id} .seg-btn`).forEach(btn=>{
+        const a=String(btn.dataset.value)===String(cur);
+        btn.className='seg-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition '+(a?'bg-emerald-500 text-white border-emerald-500 shadow-sm':'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400');
       });
-
-      for (let s = 1; s <= sets; s++) {
-        pickedMain.forEach(id => {
-          items.push({
-            phase: 'main',
-            phaseLabel: '메인 서킷',
-            exId: id,
-            variant: level === 'intermediate' && EX_MAP[id].difficulty === 3 ? 'standard' : defaultVariant,
-            workSec: timing.work,
-            restSec: timing.rest,
-            transitionSec: timing.transition,
-            setIdx: s,
-            setTotal: sets
-          });
-        });
-      }
-
-      const cooldowns = ['dead_bug', 'bird_dog'];
-      cooldowns.forEach(id => {
-        items.push({
-          phase: 'cooldown',
-          phaseLabel: '쿨다운',
-          exId: id,
-          variant: 'regression',
-          workSec: 30,
-          restSec: 10,
-          transitionSec: 8,
-          setIdx: 1,
-          setTotal: 1
-        });
-      });
-
-      state.routine = items;
-      state.currentIndex = 0;
-      state.mode = 'transition';
-      state.timeLeft = items[0]?.transitionSec || 10;
-      state.modeTotal = state.timeLeft;
-      renderGenerator();
-      renderWorkoutView(false);
+      bind('opt-level',state.config.level); bind('opt-duration',state.config.duration); bind('opt-focus',state.config.focus);
+      document.getElementById('opt-low-impact').checked=!!state.config.lowImpact;
     }
-
-    function calcTotalSeconds() {
-      return state.routine.reduce((acc, it, idx) => {
-        const isLast = idx === state.routine.length - 1;
-        return acc + it.transitionSec + it.workSec + (isLast ? 0 : it.restSec);
-      }, 0);
-    }
-
-    // =========================================================================
-    // 6. RENDERING: GENERATOR
-    // =========================================================================
-    function syncSegmentedButtons() {
-      const bindGroup = (id, current) => {
-        document.querySelectorAll(`#${id} .seg-btn`).forEach(btn => {
-          const active = String(btn.dataset.value) === String(current);
-          btn.className = 'seg-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold border transition ' + (
-            active
-              ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
-              : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
-          );
-        });
-      };
-      bindGroup('opt-level', state.config.level);
-      bindGroup('opt-duration', state.config.duration);
-      bindGroup('opt-focus', state.config.focus);
-      document.getElementById('opt-low-impact').checked = !!state.config.lowImpact;
-    }
-
-    function renderGenerator() {
+    function renderGenerator(){
       syncSegmentedButtons();
-      const totalSec = calcTotalSeconds();
-      const mainItems = state.routine.filter(x => x.phase === 'main');
-      const mainSets = mainItems.length ? Math.max(...mainItems.map(x => x.setTotal)) : 0;
-      const sampleMain = mainItems[0] || { workSec: 40, restSec: 25 };
-
-      document.getElementById('sum-time').textContent = `${Math.max(1, Math.round(totalSec / 60))}분`;
-      document.getElementById('sum-sets').textContent = `${mainSets}세트`;
-      document.getElementById('sum-interval').textContent = `${sampleMain.workSec}s/${sampleMain.restSec}s`;
-
-      const badge = document.getElementById('preview-badge');
-      badge.textContent = state.config.lowImpact ? '🤫 층간소음 방지 ON' : '일반 강도';
-      badge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap ' + (
-        state.config.lowImpact
-          ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
-          : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700'
-      );
-
-      const list = document.getElementById('routine-preview-list');
-      const phaseColor = {
-        warmup: 'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300',
-        main: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300',
-        cooldown: 'bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300'
-      };
-
-      list.innerHTML = state.routine.map((it, idx) => {
-        const ex = EX_MAP[it.exId];
-        const varLabel = ex.variants[it.variant];
-        return `
-          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${phaseColor[it.phase]}">${it.phaseLabel}</span>
-                ${it.phase === 'main' ? `<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${it.setIdx}/${it.setTotal}세트</span>` : ''}
-                <span class="text-sm font-bold">${escapeHtml(ex.name)}</span>
-                <span class="text-[11px] text-slate-500 dark:text-slate-400">· 운동 ${it.workSec}초 / 휴식 ${it.restSec}초</span>
-              </div>
-              <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 truncate">현재 버전: ${escapeHtml(varLabel)}</p>
+      const totalSec=calcTotalSeconds(), main=state.routine.filter(x=>x.phase==='main');
+      const sets=main.length?Math.max(...main.map(x=>x.setTotal)):0, sm=main[0]||{workSec:40,restSec:25};
+      document.getElementById('sum-time').textContent=`${Math.max(1,Math.round(totalSec/60))}분`;
+      document.getElementById('sum-sets').textContent=`${sets}세트`;
+      document.getElementById('sum-interval').textContent=`${sm.workSec}s/${sm.restSec}s`;
+      const b=document.getElementById('preview-badge');
+      b.textContent=state.config.lowImpact?'🤫 층간소음 방지 ON':'일반 강도';
+      b.className='px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap '+(state.config.lowImpact?'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800':'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700');
+      const pc={warmup:'bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300',main:'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300',cooldown:'bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300'};
+      const list=document.getElementById('routine-preview-list');
+      list.innerHTML=state.routine.map((it,idx)=>{
+        const ex=EX_MAP[it.exId];
+        return `<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${pc[it.phase]}">${it.phaseLabel}</span>
+              ${it.phase==='main'?`<span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">${it.setIdx}/${it.setTotal}세트</span>`:''}
+              <span class="text-sm font-bold">${escapeHtml(ex.name)}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">· 운동 ${it.workSec}초 / 휴식 ${it.restSec}초</span>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              ${['regression','standard','progression'].map(v => {
-                const label = v === 'regression' ? '쉽게' : (v === 'standard' ? '기본' : '심화');
-                const active = it.variant === v;
-                return `<button type="button" data-idx="${idx}" data-var="${v}" class="preview-var-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${
-                  active
-                    ? 'bg-emerald-500 text-white border-emerald-500'
-                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
-                }">${label}</button>`;
-              }).join('')}
-            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400 mt-1 truncate">현재 버전: ${escapeHtml(ex.variants[it.variant])}</p>
           </div>
-        `;
+          <div class="flex items-center gap-1 shrink-0">${['regression','standard','progression'].map(v=>{
+            const l=v==='regression'?'쉽게':(v==='standard'?'기본':'심화'), a=it.variant===v;
+            return `<button type="button" data-idx="${idx}" data-var="${v}" class="preview-var-btn px-2 py-1 rounded-lg text-[11px] font-semibold border transition ${a?'bg-emerald-500 text-white border-emerald-500':'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'}">${l}</button>`;
+          }).join('')}</div>
+        </div>`;
       }).join('');
+      list.querySelectorAll('.preview-var-btn').forEach(btn=>btn.addEventListener('click',()=>{
+        const i=Number(btn.dataset.idx); if(state.routine[i]){ state.routine[i].variant=btn.dataset.var; renderGenerator(); if(i===state.currentIndex) renderWorkoutView(false); }
+      }));
+    }
 
-      list.querySelectorAll('.preview-var-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const i = Number(btn.dataset.idx);
-          const v = btn.dataset.var;
-          if (state.routine[i]) {
-            state.routine[i].variant = v;
-            renderGenerator();
-            if (i === state.currentIndex) renderWorkoutView(false);
-          }
-        });
+    function renderWorkoutView(announce=false){
+      const item=state.routine[state.currentIndex]; if(!item) return;
+      const ex=EX_MAP[item.exId];
+      document.getElementById('wk-complete-card').classList.toggle('hidden',state.mode!=='done');
+      document.getElementById('chk-nocookie').checked=state.useNoCookie;
+      const pct=state.routine.length?((state.currentIndex+(state.mode==='done'?1:0))/state.routine.length)*100:0;
+      document.getElementById('wk-progress-bar').style.width=`${Math.min(100,pct)}%`;
+      document.getElementById('wk-step-counter').textContent=`${Math.min(state.currentIndex+1,state.routine.length)} / ${state.routine.length}`;
+      let rem=state.mode==='done'?0:state.timeLeft;
+      for(let i=state.currentIndex+1;i<state.routine.length;i++) rem+=state.routine[i].transitionSec+state.routine[i].workSec+(i===state.routine.length-1?0:state.routine[i].restSec);
+      if(state.mode==='transition') rem+=item.workSec+(state.currentIndex<state.routine.length-1?item.restSec:0);
+      if(state.mode==='work'&&state.currentIndex<state.routine.length-1) rem+=item.restSec;
+      document.getElementById('wk-remaining-total').textContent=`남은 전체 시간 ${fmtMMSS(rem)}`;
+      document.getElementById('wk-phase-pill').textContent=item.phaseLabel;
+      document.getElementById('wk-section-label').textContent=`${item.phaseLabel} · ${ex.categoryLabel}`;
+      document.getElementById('wk-ex-name').textContent=ex.name;
+      document.getElementById('wk-ex-variant').textContent=ex.variants[item.variant];
+      document.getElementById('wk-set-info').textContent=item.phase==='main'?`${item.setIdx} / ${item.setTotal} 세트`:'보조 단계';
+      document.getElementById('wk-cue-text').textContent=ex.cue;
+      document.getElementById('wk-diagram-title').textContent=`${ex.name} (${ex.en}) — 시작 자세 → 핵심 자세`;
+      document.getElementById('wk-posture-diagram').innerHTML=POSTURE_SVGS[ex.id]||'';
+      document.getElementById('wk-video-title').textContent=`${ex.name} — ${ex.videoTitle}`;
+      document.getElementById('wk-video-channel').textContent=ex.channel;
+      document.getElementById('wk-video-duration').textContent=`영상 길이 ${ex.duration}`;
+      document.getElementById('wk-video-fallback').href=`https://www.youtube.com/watch?v=${ex.videoId}`;
+      const vk=`${ex.videoId}_${state.useNoCookie?'nc':'std'}`;
+      if(state.lastVideoKey!==vk){
+        const st=document.getElementById('wk-video-stage');
+        st.innerHTML=createVideoFacadeHtml(ex,'wk-video-stage');
+        st.querySelector('.btn-play-embed')?.addEventListener('click',()=>mountEmbedIframe(st,ex.videoId,ex.name));
+        state.lastVideoKey=vk;
+      }
+      document.querySelectorAll('.wk-var-btn').forEach(btn=>{
+        const a=btn.dataset.variant===item.variant;
+        btn.className='wk-var-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition '+(a?'bg-emerald-500 text-white border-emerald-500':'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400');
       });
-    }
-
-    // =========================================================================
-    // 7. RENDERING & ENGINE: ACTIVE WORKOUT
-    // =========================================================================
-    function renderWorkoutView(announce = false) {
-      const item = state.routine[state.currentIndex];
-      if (!item) return;
-      const ex = EX_MAP[item.exId];
-      const completeCard = document.getElementById('wk-complete-card');
-      completeCard.classList.toggle('hidden', state.mode !== 'done');
-
-      const pct = state.routine.length ? ((state.currentIndex + (state.mode === 'done' ? 1 : 0)) / state.routine.length) * 100 : 0;
-      document.getElementById('wk-progress-bar').style.width = `${Math.min(100, pct)}%`;
-      document.getElementById('wk-step-counter').textContent = `${Math.min(state.currentIndex + 1, state.routine.length)} / ${state.routine.length}`;
-
-      let rem = state.mode === 'done' ? 0 : state.timeLeft;
-      for (let i = state.currentIndex + 1; i < state.routine.length; i++) {
-        rem += state.routine[i].transitionSec + state.routine[i].workSec + (i === state.routine.length - 1 ? 0 : state.routine[i].restSec);
-      }
-      if (state.mode === 'transition') rem += item.workSec + (state.currentIndex < state.routine.length - 1 ? item.restSec : 0);
-      if (state.mode === 'work' && state.currentIndex < state.routine.length - 1) rem += item.restSec;
-      document.getElementById('wk-remaining-total').textContent = `남은 전체 시간 ${fmtMMSS(rem)}`;
-
-      document.getElementById('wk-phase-pill').textContent = item.phaseLabel;
-      document.getElementById('wk-section-label').textContent = `${item.phaseLabel} · ${ex.categoryLabel}`;
-      document.getElementById('wk-ex-name').textContent = ex.name;
-      document.getElementById('wk-ex-variant').textContent = ex.variants[item.variant];
-      document.getElementById('wk-set-info').textContent = item.phase === 'main' ? `${item.setIdx} / ${item.setTotal} 세트` : '보조 단계';
-      document.getElementById('wk-cue-text').textContent = ex.cue;
-
-      document.querySelectorAll('.wk-var-btn').forEach(btn => {
-        const active = btn.dataset.variant === item.variant;
-        btn.className = 'wk-var-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ' + (
-          active
-            ? 'bg-emerald-500 text-white border-emerald-500'
-            : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
-        );
-      });
-
-      document.getElementById('wk-checklist').innerHTML = ex.checklist.map((c, idx) =>
-        `<li class="flex gap-2 leading-snug"><span class="font-bold text-emerald-600 dark:text-emerald-400 shrink-0">${idx + 1}.</span><span>${escapeHtml(c)}</span></li>`
-      ).join('');
-      document.getElementById('wk-mistakes').innerHTML = ex.mistakes.map((m, idx) =>
-        `<li class="flex gap-2 leading-snug"><span class="font-bold text-rose-600 dark:text-rose-400 shrink-0">${idx + 1}.</span><span>${escapeHtml(m)}</span></li>`
-      ).join('');
-
-      const next = state.routine[state.currentIndex + 1];
-      document.getElementById('wk-next-name').textContent = next ? `${EX_MAP[next.exId].name} (${next.phaseLabel})` : '운동 완료!';
-
-      const autoVideo = document.getElementById('chk-auto-video').checked;
-      document.getElementById('wk-video-title').textContent = `${ex.name} — ${ex.videoTitle}`;
-      document.getElementById('wk-video-channel').textContent = ex.channel;
-      document.getElementById('wk-video-duration').textContent = `영상 길이 ${ex.duration}`;
-      document.getElementById('wk-video-fallback').href = `https://www.youtube.com/watch?v=${ex.videoId}`;
-      if (autoVideo && state.lastVideoId !== ex.videoId) {
-        const iframe = document.getElementById('wk-video-iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${ex.videoId}?rel=0&modestbranding=1`;
-        state.lastVideoId = ex.videoId;
-      }
-
+      document.getElementById('wk-checklist').innerHTML=ex.checklist.map((c,i)=>`<li class="flex gap-2 leading-snug"><span class="font-bold text-emerald-600 dark:text-emerald-400 shrink-0">${i+1}.</span><span>${escapeHtml(c)}</span></li>`).join('');
+      document.getElementById('wk-mistakes').innerHTML=ex.mistakes.map((m,i)=>`<li class="flex gap-2 leading-snug"><span class="font-bold text-rose-600 dark:text-rose-400 shrink-0">${i+1}.</span><span>${escapeHtml(m)}</span></li>`).join('');
+      const nx=state.routine[state.currentIndex+1];
+      document.getElementById('wk-next-name').textContent=nx?`${EX_MAP[nx.exId].name} (${nx.phaseLabel})`:'운동 완료!';
       updateTimerVisual();
-
-      if (announce) {
-        if (state.mode === 'transition') {
-          speak(`다음 운동은 ${ex.name}입니다. ${ex.cue}`);
-        } else if (state.mode === 'work') {
-          speak(`${ex.name} 시작! ${item.workSec}초간 진행합니다.`);
-        } else if (state.mode === 'rest') {
-          speak(`휴식입니다. 호흡을 고르세요.`);
-        }
+      if(announce){
+        if(state.mode==='transition') speak(`다음 운동은 ${ex.name}입니다. ${ex.cue}`);
+        else if(state.mode==='work') speak(`${ex.name} 시작! ${item.workSec}초간 진행합니다.`);
+        else if(state.mode==='rest') speak(`휴식입니다. 호흡을 고르세요.`);
       }
     }
 
-    function updateTimerVisual() {
-      const modeMap = {
-        transition: { label: '준비', color: '#f59e0b' },
-        work:       { label: '운동 중', color: '#10b981' },
-        rest:       { label: '휴식', color: '#3b82f6' },
-        done:       { label: '완료', color: '#10b981' }
-      };
-      const meta = modeMap[state.mode] || modeMap.transition;
-      const modeEl = document.getElementById('wk-mode-text');
-      modeEl.textContent = meta.label;
-      modeEl.style.color = meta.color;
-
-      document.getElementById('wk-timer-display').textContent = fmtMMSS(state.timeLeft);
-      const circ = 552.92;
-      const ratio = state.modeTotal > 0 ? Math.max(0, Math.min(1, state.timeLeft / state.modeTotal)) : 0;
-      const ring = document.getElementById('wk-ring');
-      ring.style.stroke = meta.color;
-      ring.style.strokeDashoffset = String(circ * (1 - ratio));
-
-      document.getElementById('btn-wk-play').textContent = state.isRunning ? '⏸ 일시정지' : (state.mode === 'done' ? '↻ 다시 시작' : '▶ 시작');
+    function updateTimerVisual(){
+      const mm={transition:{label:'준비',color:'#f59e0b'},work:{label:'운동 중',color:'#10b981'},rest:{label:'휴식',color:'#3b82f6'},done:{label:'완료',color:'#10b981'}};
+      const meta=mm[state.mode]||mm.transition;
+      const el=document.getElementById('wk-mode-text'); el.textContent=meta.label; el.style.color=meta.color;
+      document.getElementById('wk-timer-display').textContent=fmtMMSS(state.timeLeft);
+      const circ=552.92, r=state.modeTotal>0?Math.max(0,Math.min(1,state.timeLeft/state.modeTotal)):0;
+      const ring=document.getElementById('wk-ring'); ring.style.stroke=meta.color; ring.style.strokeDashoffset=String(circ*(1-r));
+      document.getElementById('btn-wk-play').textContent=state.isRunning?'⏸ 일시정지':(state.mode==='done'?'↻ 다시 시작':'▶ 시작');
     }
 
-    function startTimerLoop() {
-      clearInterval(state.timerId);
-      ensureAudio();
-      requestWakeLock();
-      state.isRunning = true;
-      updateTimerVisual();
-
-      state.timerId = setInterval(() => {
-        if (!state.isRunning) return;
-        state.timeLeft -= 1;
-
-        if (state.timeLeft <= 3 && state.timeLeft > 0) {
-          beep(740, 0.08, 'sine', 0.06);
-        }
-
-        if (state.timeLeft <= 0) {
-          advancePhase();
-        } else {
+    function startTimerLoop(){
+      clearInterval(state.timerId); ensureAudio(); requestWakeLock(); state.isRunning=true; updateTimerVisual();
+      state.timerId=setInterval(()=>{
+        if(!state.isRunning) return;
+        state.timeLeft-=1;
+        if(state.timeLeft<=3&&state.timeLeft>0) beep(740,0.08,'sine',0.06);
+        if(state.timeLeft<=0) advancePhase();
+        else{
           updateTimerVisual();
-          const item = state.routine[state.currentIndex];
-          if (item) {
-            let rem = state.timeLeft;
-            for (let i = state.currentIndex + 1; i < state.routine.length; i++) {
-              rem += state.routine[i].transitionSec + state.routine[i].workSec + (i === state.routine.length - 1 ? 0 : state.routine[i].restSec);
-            }
-            if (state.mode === 'transition') rem += item.workSec + (state.currentIndex < state.routine.length - 1 ? item.restSec : 0);
-            if (state.mode === 'work' && state.currentIndex < state.routine.length - 1) rem += item.restSec;
-            document.getElementById('wk-remaining-total').textContent = `남은 전체 시간 ${fmtMMSS(rem)}`;
+          const it=state.routine[state.currentIndex];
+          if(it){
+            let rem=state.timeLeft;
+            for(let i=state.currentIndex+1;i<state.routine.length;i++) rem+=state.routine[i].transitionSec+state.routine[i].workSec+(i===state.routine.length-1?0:state.routine[i].restSec);
+            if(state.mode==='transition') rem+=it.workSec+(state.currentIndex<state.routine.length-1?it.restSec:0);
+            if(state.mode==='work'&&state.currentIndex<state.routine.length-1) rem+=it.restSec;
+            document.getElementById('wk-remaining-total').textContent=`남은 전체 시간 ${fmtMMSS(rem)}`;
           }
         }
-      }, 1000);
+      },1000);
     }
-
-    function pauseTimer() {
-      state.isRunning = false;
-      clearInterval(state.timerId);
-      state.timerId = null;
-      releaseWakeLock();
-      updateTimerVisual();
-    }
-
-    function advancePhase() {
-      const item = state.routine[state.currentIndex];
-      if (!item) return;
-
-      if (state.mode === 'transition') {
-        state.mode = 'work';
-        state.timeLeft = item.workSec;
-        state.modeTotal = item.workSec;
-        beep(1046, 0.18, 'triangle', 0.1);
-        renderWorkoutView(true);
-      } else if (state.mode === 'work') {
-        if (state.currentIndex >= state.routine.length - 1) {
-          finishWorkout();
-        } else {
-          state.mode = 'rest';
-          state.timeLeft = item.restSec;
-          state.modeTotal = item.restSec;
-          beep(587, 0.16, 'sine', 0.09);
-          renderWorkoutView(true);
-        }
-      } else if (state.mode === 'rest') {
-        state.currentIndex += 1;
-        const nextItem = state.routine[state.currentIndex];
-        state.mode = 'transition';
-        state.timeLeft = nextItem.transitionSec;
-        state.modeTotal = nextItem.transitionSec;
-        beep(784, 0.12, 'sine', 0.08);
-        renderWorkoutView(true);
+    function pauseTimer(){ state.isRunning=false; clearInterval(state.timerId); state.timerId=null; releaseWakeLock(); updateTimerVisual(); }
+    function advancePhase(){
+      const it=state.routine[state.currentIndex]; if(!it) return;
+      if(state.mode==='transition'){ state.mode='work'; state.timeLeft=it.workSec; state.modeTotal=it.workSec; beep(1046,0.18,'triangle',0.1); renderWorkoutView(true); }
+      else if(state.mode==='work'){
+        if(state.currentIndex>=state.routine.length-1) finishWorkout();
+        else{ state.mode='rest'; state.timeLeft=it.restSec; state.modeTotal=it.restSec; beep(587,0.16,'sine',0.09); renderWorkoutView(true); }
+      } else if(state.mode==='rest'){
+        state.currentIndex+=1; const n=state.routine[state.currentIndex];
+        state.mode='transition'; state.timeLeft=n.transitionSec; state.modeTotal=n.transitionSec; beep(784,0.12,'sine',0.08); renderWorkoutView(true);
       }
     }
-
-    function finishWorkout(early = false) {
-      pauseTimer();
-      state.mode = 'done';
-      state.timeLeft = 0;
-      playFanfare();
-      speak('수고하셨습니다! 오늘의 자세 중심 맨몸 운동을 완료했습니다.');
-
-      const levelLabels = { beginner: '입문', elementary: '초급', intermediate: '중급' };
-      const focusLabels = { full: '전신', upper: '상체', lower: '하체', core: '코어' };
-      const completedCount = early ? state.currentIndex + 1 : state.routine.length;
-      const estMin = Math.max(1, Math.round(calcTotalSeconds() / 60));
-      const now = new Date();
-      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-
-      const entry = {
-        id: 'log_' + Date.now(),
-        date: dateStr,
-        iso: now.toISOString(),
-        level: levelLabels[state.config.level] || state.config.level,
-        focus: focusLabels[state.config.focus] || state.config.focus,
-        durationMin: early ? Math.max(1, Math.round((estMin * completedCount) / Math.max(1, state.routine.length))) : estMin,
-        exercisesDone: completedCount,
-        lowImpact: !!state.config.lowImpact
-      };
-      state.logs.unshift(entry);
-      safeSet(STORAGE_KEY_LOG, state.logs);
-
-      document.getElementById('wk-complete-stats').textContent =
-        `${entry.level} · ${entry.focus} · ${entry.durationMin}분 · ${entry.exercisesDone}개 단계 완료 — 로컬 저장소에 기록되었습니다.`;
-
-      renderWorkoutView(false);
-      renderLogView();
-      showToast('🎉 운동 완료 기록이 저장되었습니다!');
+    function finishWorkout(early=false){
+      pauseTimer(); state.mode='done'; state.timeLeft=0; playFanfare(); speak('수고하셨습니다! 오늘의 자세 중심 맨몸 운동을 완료했습니다.');
+      const ll={beginner:'입문',elementary:'초급',intermediate:'중급'}, fl={full:'전신',upper:'상체',lower:'하체',core:'코어'};
+      const cnt=early?state.currentIndex+1:state.routine.length, est=Math.max(1,Math.round(calcTotalSeconds()/60));
+      const now=new Date(), ds=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      const e={id:'log_'+Date.now(),date:ds,iso:now.toISOString(),level:ll[state.config.level]||state.config.level,focus:fl[state.config.focus]||state.config.focus,durationMin:early?Math.max(1,Math.round((est*cnt)/Math.max(1,state.routine.length))):est,exercisesDone:cnt,lowImpact:!!state.config.lowImpact};
+      state.logs.unshift(e); safeSet(STORAGE_KEY_LOG,state.logs);
+      document.getElementById('wk-complete-stats').textContent=`${e.level} · ${e.focus} · ${e.durationMin}분 · ${e.exercisesDone}개 단계 완료 — 로컬 저장소에 기록되었습니다.`;
+      renderWorkoutView(false); renderLogView(); showToast('🎉 운동 완료 기록이 저장되었습니다!');
     }
 
-    // =========================================================================
-    // 8. RENDERING: LIBRARY
-    // =========================================================================
-    function renderLibrary() {
-      const filter = document.getElementById('lib-filter').value;
-      const q = document.getElementById('lib-search').value.trim().toLowerCase();
-
-      const rows = EXERCISES.filter(ex => {
-        if (filter !== 'all' && ex.category !== filter) return false;
-        if (q && !(`${ex.name} ${ex.en} ${ex.channel} ${ex.cue}`.toLowerCase().includes(q))) return false;
-        return true;
-      });
-
-      const grid = document.getElementById('library-grid');
-      if (!rows.length) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-500">일치하는 운동이 없습니다.</div>`;
-        return;
-      }
-
-      grid.innerHTML = rows.map(ex => `
-        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm flex flex-col">
-          <div class="relative aspect-video bg-slate-900">
-            <iframe class="w-full h-full"
-              src="https://www.youtube-nocookie.com/embed/${ex.videoId}?rel=0&modestbranding=1"
-              title="${escapeHtml(ex.name)} 자세 가이드"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>
-          </div>
+    function renderLibrary(){
+      const f=document.getElementById('lib-filter').value, q=document.getElementById('lib-search').value.trim().toLowerCase();
+      const rows=EXERCISES.filter(ex=>(f==='all'||ex.category===f)&&(!q||(`${ex.name} ${ex.en} ${ex.channel} ${ex.cue}`.toLowerCase().includes(q))));
+      const grid=document.getElementById('library-grid');
+      if(!rows.length){ grid.innerHTML='<div class="col-span-full text-center py-12 text-sm text-slate-500">일치하는 운동이 없습니다.</div>'; return; }
+      grid.innerHTML=rows.map(ex=>{
+        const cid=`lib-vid-${ex.id}`;
+        return `<article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm flex flex-col">
+          <div class="p-3 pb-2 bg-slate-50/80 dark:bg-slate-950/70 border-b border-slate-200 dark:border-slate-800">${POSTURE_SVGS[ex.id]||''}</div>
+          <div id="${cid}" class="relative aspect-video bg-slate-900">${createVideoFacadeHtml(ex,cid)}</div>
           <div class="p-4 flex-1 flex flex-col gap-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">${ex.categoryLabel}</span>
-                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">난이도 ${'★'.repeat(ex.difficulty)}${'☆'.repeat(3 - ex.difficulty)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">난이도 ${'★'.repeat(ex.difficulty)}${'☆'.repeat(3-ex.difficulty)}</span>
                   <span class="text-[11px] text-slate-500 dark:text-slate-400">${ex.duration}</span>
                 </div>
                 <h3 class="text-base font-bold mt-1">${escapeHtml(ex.name)} <span class="text-xs font-normal text-slate-500">(${escapeHtml(ex.en)})</span></h3>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">출처: ${escapeHtml(ex.channel)}</p>
               </div>
-              <a href="https://www.youtube.com/watch?v=${ex.videoId}" target="_blank" rel="noopener noreferrer"
-                class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-red-600 hover:text-white transition whitespace-nowrap">
-                YouTube ↗
-              </a>
+              <a href="https://www.youtube.com/watch?v=${ex.videoId}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-red-600 hover:bg-red-500 text-white transition whitespace-nowrap">YouTube ↗</a>
             </div>
-            <div class="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/60 p-2.5 text-xs">
-              <strong class="text-emerald-800 dark:text-emerald-300">핵심 큐:</strong> ${escapeHtml(ex.cue)}
-            </div>
+            <div class="rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/60 p-2.5 text-xs"><strong class="text-emerald-800 dark:text-emerald-300">핵심 큐:</strong> ${escapeHtml(ex.cue)}</div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[11px] leading-relaxed">
-              <div>
-                <div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">✓ 자세 체크</div>
-                <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc list-inside">${ex.checklist.map(c => `<li>${escapeHtml(c)}</li>`).join('')}</ul>
-              </div>
-              <div>
-                <div class="font-bold text-rose-700 dark:text-rose-400 mb-1">✕ 흔한 실수</div>
-                <ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc list-inside">${ex.mistakes.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>
-              </div>
+              <div><div class="font-bold text-emerald-700 dark:text-emerald-400 mb-1">✓ 자세 체크</div><ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc list-inside">${ex.checklist.map(c=>`<li>${escapeHtml(c)}</li>`).join('')}</ul></div>
+              <div><div class="font-bold text-rose-700 dark:text-rose-400 mb-1">✕ 흔한 실수</div><ul class="space-y-1 text-slate-600 dark:text-slate-300 list-disc list-inside">${ex.mistakes.map(m=>`<li>${escapeHtml(m)}</li>`).join('')}</ul></div>
             </div>
             <div class="mt-auto pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-0.5">
               <div><strong>쉽게:</strong> ${escapeHtml(ex.variants.regression)}</div>
               <div><strong>심화:</strong> ${escapeHtml(ex.variants.progression)}</div>
             </div>
           </div>
-        </article>
-      `).join('');
-    }
-
-    // =========================================================================
-    // 9. RENDERING: LOG & STREAK
-    // =========================================================================
-    function computeStreak(logs) {
-      if (!logs.length) return 0;
-      const dates = [...new Set(logs.map(l => l.date))].sort().reverse();
-      const today = new Date();
-      const toStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      const todayStr = toStr(today);
-      const yest = new Date(today); yest.setDate(today.getDate() - 1);
-      const yestStr = toStr(yest);
-      if (dates[0] !== todayStr && dates[0] !== yestStr) return 0;
-
-      let streak = 0;
-      const cursor = new Date(dates[0] + 'T00:00:00');
-      const set = new Set(dates);
-      while (set.has(toStr(cursor))) {
-        streak += 1;
-        cursor.setDate(cursor.getDate() - 1);
-      }
-      return streak;
-    }
-
-    function renderLogView() {
-      const logs = state.logs || [];
-      const streak = computeStreak(logs);
-      const totalMin = logs.reduce((s, l) => s + (Number(l.durationMin) || 0), 0);
-
-      const days = [];
-      const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        const mins = logs.filter(l => l.date === key).reduce((s, l) => s + (Number(l.durationMin) || 0), 0);
-        const cnt = logs.filter(l => l.date === key).length;
-        days.push({ key, label: dayNames[d.getDay()], dayNum: d.getDate(), mins, cnt });
-      }
-      const weekSessions = days.reduce((s, d) => s + d.cnt, 0);
-      const maxMin = Math.max(20, ...days.map(d => d.mins));
-
-      document.getElementById('stat-streak').textContent = `${streak}일`;
-      document.getElementById('stat-sessions').textContent = `${logs.length}회`;
-      document.getElementById('stat-minutes').textContent = `${totalMin}분`;
-      document.getElementById('stat-week').textContent = `${weekSessions}회`;
-
-      document.getElementById('week-bars').innerHTML = days.map(d => {
-        const hPct = Math.round((d.mins / maxMin) * 100);
-        return `
-          <div class="flex flex-col items-center justify-end h-full gap-1.5">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${d.mins > 0 ? d.mins + '분' : ''}</span>
-            <div class="w-full max-w-[38px] flex-1 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-end overflow-hidden">
-              <div class="w-full rounded-lg transition-all duration-300 ${d.mins > 0 ? 'bg-gradient-to-t from-emerald-600 to-teal-400' : 'bg-transparent'}" style="height:${d.mins > 0 ? Math.max(10, hPct) : 0}%"></div>
-            </div>
-            <span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">${d.label}</span>
-          </div>
-        `;
+        </article>`;
       }).join('');
-
-      const listEl = document.getElementById('log-list');
-      if (!logs.length) {
-        listEl.innerHTML = `<div class="text-center py-8 text-xs sm:text-sm text-slate-500 dark:text-slate-400">아직 완료된 운동 기록이 없습니다. 루틴을 시작해 첫 기록을 남겨보세요!</div>`;
-        return;
-      }
-
-      listEl.innerHTML = logs.slice(0, 50).map(l => `
-        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
-          <div class="min-w-0">
-            <div class="font-bold flex items-center gap-2 flex-wrap">
-              <span>${escapeHtml(l.date)}</span>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">${escapeHtml(l.level)} · ${escapeHtml(l.focus)}</span>
-              ${l.lowImpact ? '<span class="text-[10px] text-slate-500">🤫 층간소음 방지</span>' : ''}
-            </div>
-          </div>
-          <div class="shrink-0 font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">${Number(l.durationMin) || 0}분 · ${Number(l.exercisesDone) || 0}단계</div>
-        </div>
-      `).join('');
+      grid.querySelectorAll('.btn-play-embed').forEach(btn=>btn.addEventListener('click',()=>{
+        const t=document.getElementById(btn.dataset.target), vid=btn.dataset.embedId, found=EXERCISES.find(x=>x.videoId===vid);
+        if(t&&vid) mountEmbedIframe(t,vid,found?found.name:'운동');
+      }));
     }
 
-    // =========================================================================
-    // 10. THEME, TABS & EVENT WIRING
-    // =========================================================================
-    function applyTheme() {
-      const root = document.documentElement;
-      if (state.theme === 'dark') {
-        root.classList.add('dark');
-        document.getElementById('theme-icon').textContent = '☀️';
-      } else {
-        root.classList.remove('dark');
-        document.getElementById('theme-icon').textContent = '🌙';
-      }
-      document.getElementById('sound-icon').textContent = state.soundOn ? '🔔' : '🔕';
-      document.getElementById('voice-icon').textContent = state.voiceOn ? '🗣️' : '🤐';
-      document.getElementById('btn-sound-toggle').classList.toggle('opacity-50', !state.soundOn);
-      document.getElementById('btn-voice-toggle').classList.toggle('opacity-50', !state.voiceOn);
+    function computeStreak(logs){
+      if(!logs.length) return 0;
+      const dates=[...new Set(logs.map(l=>l.date))].sort().reverse();
+      const today=new Date(), ts=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const y=new Date(today); y.setDate(today.getDate()-1);
+      if(dates[0]!==ts(today)&&dates[0]!==ts(y)) return 0;
+      let s=0; const c=new Date(dates[0]+'T00:00:00'), set=new Set(dates);
+      while(set.has(ts(c))){ s+=1; c.setDate(c.getDate()-1); }
+      return s;
+    }
+    function renderLogView(){
+      const logs=state.logs||[], streak=computeStreak(logs), totalMin=logs.reduce((s,l)=>s+(Number(l.durationMin)||0),0);
+      const dn=['일','월','화','수','목','금','토'], days=[];
+      for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; days.push({label:dn[d.getDay()],mins:logs.filter(l=>l.date===k).reduce((s,l)=>s+(Number(l.durationMin)||0),0),cnt:logs.filter(l=>l.date===k).length}); }
+      const ws=days.reduce((s,d)=>s+d.cnt,0), mx=Math.max(20,...days.map(d=>d.mins));
+      document.getElementById('stat-streak').textContent=`${streak}일`;
+      document.getElementById('stat-sessions').textContent=`${logs.length}회`;
+      document.getElementById('stat-minutes').textContent=`${totalMin}분`;
+      document.getElementById('stat-week').textContent=`${ws}회`;
+      document.getElementById('week-bars').innerHTML=days.map(d=>`<div class="flex flex-col items-center justify-end h-full gap-1.5"><span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400">${d.mins>0?d.mins+'분':''}</span><div class="w-full max-w-[38px] flex-1 bg-slate-100 dark:bg-slate-800 rounded-lg flex items-end overflow-hidden"><div class="w-full rounded-lg transition-all duration-300 ${d.mins>0?'bg-gradient-to-t from-emerald-600 to-teal-400':'bg-transparent'}" style="height:${d.mins>0?Math.max(10,Math.round((d.mins/mx)*100)):0}%"></div></div><span class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">${d.label}</span></div>`).join('');
+      const el=document.getElementById('log-list');
+      if(!logs.length){ el.innerHTML='<div class="text-center py-8 text-xs sm:text-sm text-slate-500 dark:text-slate-400">아직 완료된 운동 기록이 없습니다. 루틴을 시작해 첫 기록을 남겨보세요!</div>'; return; }
+      el.innerHTML=logs.slice(0,50).map(l=>`<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm"><div class="font-bold flex items-center gap-2 flex-wrap"><span>${escapeHtml(l.date)}</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">${escapeHtml(l.level)} · ${escapeHtml(l.focus)}</span>${l.lowImpact?'<span class="text-[10px] text-slate-500">🤫 층간소음 방지</span>':''}</div><div class="shrink-0 font-semibold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">${Number(l.durationMin)||0}분 · ${Number(l.exercisesDone)||0}단계</div></div>`).join('');
     }
 
-    function switchTab(tab) {
-      state.tab = tab;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    function applyTheme(){
+      const r=document.documentElement;
+      if(state.theme==='dark'){ r.classList.add('dark'); document.getElementById('theme-icon').textContent='☀️'; }
+      else{ r.classList.remove('dark'); document.getElementById('theme-icon').textContent='🌙'; }
+      document.getElementById('sound-icon').textContent=state.soundOn?'🔔':'🔕';
+      document.getElementById('voice-icon').textContent=state.voiceOn?'🗣️':'🤐';
+      document.getElementById('btn-sound-toggle').classList.toggle('opacity-50',!state.soundOn);
+      document.getElementById('btn-voice-toggle').classList.toggle('opacity-50',!state.voiceOn);
+    }
+    function switchTab(tab){
+      state.tab=tab;
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-tab').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.className = active
-          ? 'nav-tab tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition'
-          : 'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition';
-      });
-      if (tab === 'log') renderLogView();
-      if (tab === 'workout') renderWorkoutView(false);
+      document.querySelectorAll('.nav-tab').forEach(b=>b.className=b.dataset.tab===tab?'nav-tab tab-active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition':'nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition');
+      if(tab==='log') renderLogView(); if(tab==='workout') renderWorkoutView(false);
     }
 
-    document.querySelectorAll('.nav-tab').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    document.querySelectorAll('.nav-tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+    document.querySelectorAll('.goto-btn').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.goto)));
+    document.getElementById('btn-theme-toggle').addEventListener('click',()=>{ state.theme=state.theme==='dark'?'light':'dark'; applyTheme(); savePrefs(); });
+    document.getElementById('btn-sound-toggle').addEventListener('click',()=>{ state.soundOn=!state.soundOn; applyTheme(); savePrefs(); if(state.soundOn) beep(880,0.08,'sine',0.07); showToast(state.soundOn?'비프 효과음이 켜졌습니다.':'비프 효과음이 꺼졌습니다.'); });
+    document.getElementById('btn-voice-toggle').addEventListener('click',()=>{ state.voiceOn=!state.voiceOn; if(!state.voiceOn) stopSpeech(); applyTheme(); savePrefs(); showToast(state.voiceOn?'한국어 음성 코칭이 켜졌습니다.':'한국어 음성 코칭이 꺼졌습니다.'); });
+    document.getElementById('chk-nocookie').addEventListener('change',e=>{ state.useNoCookie=e.target.checked; savePrefs(); state.lastVideoKey=null; renderWorkoutView(false); showToast(state.useNoCookie?'youtube-nocookie.com 임베드 모드로 전환했습니다.':'표준 youtube.com 임베드 모드로 전환했습니다.'); });
+    const bindSeg=(id,f,num=false)=>document.querySelectorAll(`#${id} .seg-btn`).forEach(b=>b.addEventListener('click',()=>{ state.config[f]=num?Number(b.dataset.value):b.dataset.value; savePrefs(); generateRoutine(false); }));
+    bindSeg('opt-level','level',false); bindSeg('opt-duration','duration',true); bindSeg('opt-focus','focus',false);
+    document.getElementById('opt-low-impact').addEventListener('change',e=>{ state.config.lowImpact=e.target.checked; savePrefs(); generateRoutine(false); });
+    document.getElementById('btn-regenerate').addEventListener('click',()=>{ generateRoutine(true); showToast('새로운 순서로 루틴을 재구성했습니다.'); });
+    document.getElementById('btn-start-workout').addEventListener('click',()=>{ state.currentIndex=0; state.mode='transition'; state.timeLeft=state.routine[0]?.transitionSec||10; state.modeTotal=state.timeLeft; state.lastVideoKey=null; switchTab('workout'); renderWorkoutView(true); startTimerLoop(); });
+    document.getElementById('btn-wk-play').addEventListener('click',()=>{ if(state.mode==='done'){ state.currentIndex=0; state.mode='transition'; state.timeLeft=state.routine[0]?.transitionSec||10; state.modeTotal=state.timeLeft; renderWorkoutView(true); startTimerLoop(); } else if(state.isRunning) pauseTimer(); else startTimerLoop(); });
+    document.getElementById('btn-wk-skip').addEventListener('click',()=>{ if(state.mode!=='done') advancePhase(); });
+    document.getElementById('btn-wk-prev').addEventListener('click',()=>{ if(state.currentIndex>0){ state.currentIndex-=1; state.mode='transition'; state.timeLeft=state.routine[state.currentIndex].transitionSec; state.modeTotal=state.timeLeft; renderWorkoutView(state.isRunning); } });
+    document.getElementById('btn-wk-restart').addEventListener('click',()=>{ pauseTimer(); state.currentIndex=0; state.mode='transition'; state.timeLeft=state.routine[0]?.transitionSec||10; state.modeTotal=state.timeLeft; renderWorkoutView(false); showToast('루틴을 처음부터 다시 준비했습니다.'); });
+    document.getElementById('btn-wk-finish-early').addEventListener('click',()=>finishWorkout(true));
+    document.querySelectorAll('.wk-var-btn').forEach(b=>b.addEventListener('click',()=>{ const it=state.routine[state.currentIndex]; if(!it) return; it.variant=b.dataset.variant; renderWorkoutView(false); renderGenerator(); showToast(`자세 난이도를 '${b.textContent}'(으)로 변경했습니다.`); }));
+    document.getElementById('lib-filter').addEventListener('change',renderLibrary);
+    document.getElementById('lib-search').addEventListener('input',renderLibrary);
+    document.getElementById('btn-export-json').addEventListener('click',()=>{
+      const blob=new Blob([JSON.stringify({app:'자세 중심 자동 맨몸 운동 코치',exportedAt:new Date().toISOString(),logs:state.logs},null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=`bodyweight-form-coach-logs-${new Date().toISOString().slice(0,10)}.json`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); showToast('운동 기록 JSON 파일을 내보냈습니다.');
     });
-    document.querySelectorAll('.goto-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+    document.getElementById('input-import-json').addEventListener('change',e=>{
+      const f=e.target.files?.[0]; if(!f) return; const r=new FileReader();
+      r.onload=()=>{ try{ const p=JSON.parse(String(r.result)), inc=Array.isArray(p)?p:(Array.isArray(p.logs)?p.logs:null); if(!inc) throw new Error(); const ex=new Set(state.logs.map(l=>l.id)); let n=0; inc.forEach(it=>{ if(it&&it.date&&!ex.has(it.id)){ state.logs.push({id:it.id||('log_'+Math.random().toString(36).slice(2)),date:String(it.date).slice(0,10),iso:it.iso||new Date().toISOString(),level:String(it.level||'초급'),focus:String(it.focus||'전신'),durationMin:Number(it.durationMin)||0,exercisesDone:Number(it.exercisesDone)||0,lowImpact:!!it.lowImpact}); n++; } }); state.logs.sort((a,b)=>String(b.iso||b.date).localeCompare(String(a.iso||a.date))); safeSet(STORAGE_KEY_LOG,state.logs); renderLogView(); showToast(`${n}개의 운동 기록을 가져왔습니다.`); }catch{ showToast('JSON 파일 형식을 확인할 수 없습니다.'); } finally{ e.target.value=''; } };
+      r.readAsText(f);
     });
+    document.getElementById('btn-clear-log').addEventListener('click',()=>document.getElementById('clear-confirm-box').classList.remove('hidden'));
+    document.getElementById('btn-clear-cancel').addEventListener('click',()=>document.getElementById('clear-confirm-box').classList.add('hidden'));
+    document.getElementById('btn-clear-confirm').addEventListener('click',()=>{ state.logs=[]; safeSet(STORAGE_KEY_LOG,[]); document.getElementById('clear-confirm-box').classList.add('hidden'); renderLogView(); showToast('운동 기록이 초기화되었습니다.'); });
 
-    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      savePrefs();
-    });
-    document.getElementById('btn-sound-toggle').addEventListener('click', () => {
-      state.soundOn = !state.soundOn;
-      applyTheme();
-      savePrefs();
-      if (state.soundOn) beep(880, 0.08, 'sine', 0.07);
-      showToast(state.soundOn ? '비프 효과음이 켜졌습니다.' : '비프 효과음이 꺼졌습니다.');
-    });
-    document.getElementById('btn-voice-toggle').addEventListener('click', () => {
-      state.voiceOn = !state.voiceOn;
-      if (!state.voiceOn) stopSpeech();
-      applyTheme();
-      savePrefs();
-      showToast(state.voiceOn ? '한국어 음성 코칭이 켜졌습니다.' : '한국어 음성 코칭이 꺼졌습니다.');
-    });
-
-    const bindSeg = (groupId, field, isNum = false) => {
-      document.querySelectorAll(`#${groupId} .seg-btn`).forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.config[field] = isNum ? Number(btn.dataset.value) : btn.dataset.value;
-          savePrefs();
-          generateRoutine(false);
-        });
-      });
-    };
-    bindSeg('opt-level', 'level', false);
-    bindSeg('opt-duration', 'duration', true);
-    bindSeg('opt-focus', 'focus', false);
-
-    document.getElementById('opt-low-impact').addEventListener('change', e => {
-      state.config.lowImpact = e.target.checked;
-      savePrefs();
-      generateRoutine(false);
-    });
-    document.getElementById('btn-regenerate').addEventListener('click', () => {
-      generateRoutine(true);
-      showToast('새로운 순서로 루틴을 재구성했습니다.');
-    });
-    document.getElementById('btn-start-workout').addEventListener('click', () => {
-      state.currentIndex = 0;
-      state.mode = 'transition';
-      state.timeLeft = state.routine[0]?.transitionSec || 10;
-      state.modeTotal = state.timeLeft;
-      state.lastVideoId = null;
-      switchTab('workout');
-      renderWorkoutView(true);
-      startTimerLoop();
-    });
-
-    document.getElementById('btn-wk-play').addEventListener('click', () => {
-      if (state.mode === 'done') {
-        state.currentIndex = 0;
-        state.mode = 'transition';
-        state.timeLeft = state.routine[0]?.transitionSec || 10;
-        state.modeTotal = state.timeLeft;
-        renderWorkoutView(true);
-        startTimerLoop();
-      } else if (state.isRunning) {
-        pauseTimer();
-      } else {
-        startTimerLoop();
-      }
-    });
-    document.getElementById('btn-wk-skip').addEventListener('click', () => {
-      if (state.mode === 'done') return;
-      advancePhase();
-    });
-    document.getElementById('btn-wk-prev').addEventListener('click', () => {
-      if (state.currentIndex > 0) {
-        state.currentIndex -= 1;
-        state.mode = 'transition';
-        state.timeLeft = state.routine[state.currentIndex].transitionSec;
-        state.modeTotal = state.timeLeft;
-        renderWorkoutView(state.isRunning);
-      }
-    });
-    document.getElementById('btn-wk-restart').addEventListener('click', () => {
-      pauseTimer();
-      state.currentIndex = 0;
-      state.mode = 'transition';
-      state.timeLeft = state.routine[0]?.transitionSec || 10;
-      state.modeTotal = state.timeLeft;
-      renderWorkoutView(false);
-      showToast('루틴을 처음부터 다시 준비했습니다.');
-    });
-    document.getElementById('btn-wk-finish-early').addEventListener('click', () => {
-      finishWorkout(true);
-    });
-    document.querySelectorAll('.wk-var-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const it = state.routine[state.currentIndex];
-        if (!it) return;
-        it.variant = btn.dataset.variant;
-        renderWorkoutView(false);
-        renderGenerator();
-        showToast(`자세 난이도를 '${btn.textContent}'(으)로 변경했습니다.`);
-      });
-    });
-
-    document.getElementById('lib-filter').addEventListener('change', renderLibrary);
-    document.getElementById('lib-search').addEventListener('input', renderLibrary);
-
-    document.getElementById('btn-export-json').addEventListener('click', () => {
-      const payload = {
-        app: '자세 중심 자동 맨몸 운동 코치',
-        exportedAt: new Date().toISOString(),
-        logs: state.logs
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `bodyweight-form-coach-logs-${new Date().toISOString().slice(0,10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('운동 기록 JSON 파일을 내보냈습니다.');
-    });
-
-    document.getElementById('input-import-json').addEventListener('change', e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.logs) ? parsed.logs : null);
-          if (!incoming) throw new Error('형식 오류');
-          const existingIds = new Set(state.logs.map(l => l.id));
-          let added = 0;
-          incoming.forEach(item => {
-            if (item && item.date && !existingIds.has(item.id)) {
-              state.logs.push({
-                id: item.id || ('log_' + Math.random().toString(36).slice(2)),
-                date: String(item.date).slice(0, 10),
-                iso: item.iso || new Date().toISOString(),
-                level: String(item.level || '초급'),
-                focus: String(item.focus || '전신'),
-                durationMin: Number(item.durationMin) || 0,
-                exercisesDone: Number(item.exercisesDone) || 0,
-                lowImpact: !!item.lowImpact
-              });
-              added++;
-            }
-          });
-          state.logs.sort((a, b) => String(b.iso || b.date).localeCompare(String(a.iso || a.date)));
-          safeSet(STORAGE_KEY_LOG, state.logs);
-          renderLogView();
-          showToast(`${added}개의 운동 기록을 가져왔습니다.`);
-        } catch {
-          showToast('JSON 파일 형식을 확인할 수 없습니다.');
-        } finally {
-          e.target.value = '';
-        }
-      };
-      reader.readAsText(file);
-    });
-
-    document.getElementById('btn-clear-log').addEventListener('click', () => {
-      document.getElementById('clear-confirm-box').classList.remove('hidden');
-    });
-    document.getElementById('btn-clear-cancel').addEventListener('click', () => {
-      document.getElementById('clear-confirm-box').classList.add('hidden');
-    });
-    document.getElementById('btn-clear-confirm').addEventListener('click', () => {
-      state.logs = [];
-      safeSet(STORAGE_KEY_LOG, []);
-      document.getElementById('clear-confirm-box').classList.add('hidden');
-      renderLogView();
-      showToast('운동 기록이 초기화되었습니다.');
-    });
-
-    // Init
-    applyTheme();
-    generateRoutine(false);
-    renderLibrary();
-    renderLogView();
+    applyTheme(); generateRoutine(false); renderLibrary(); renderLogView();
   </script>
 </body>
 </html>
